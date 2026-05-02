@@ -1,0 +1,2776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Biomics Inc. — NA-DP™ Platform | A new physics for nucleic acid purification</title>
+<meta name="description" content="Biomics Inc. has developed NA-DP™ (Nucleic Acid Dynamic Pass), a universal platform technology for nucleic acid purification. Flagship product: TachyNA™ cfDNA Kit for liquid biopsy, MRD, and precision oncology." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..900,0..100;1,9..144,300..900,0..100&family=Geist:wght@100..900&family=Geist+Mono:wght@100..900&display=swap" rel="stylesheet" />
+
+<style>
+/* ─────────────────────────────────────────────────────────────────────────
+   BIOMICS INC. — NA-DP™ Platform Site
+   Aesthetic: editorial scientific authority. Clean white, sky-tint, deep navy.
+   Notes: Variable names retained from prior dark theme (--ink, --bone, --jade)
+   for stability — values are now light-mode (white bg, navy text, blue accent).
+   ───────────────────────────────────────────────────────────────────────── */
+
+:root {
+  --ink:        #ffffff;
+  --ink-1:      #f4f8fd;
+  --ink-2:      #e8f0fa;
+  --ink-3:      #d8e5f5;
+  --line:       #cfdcec;
+  --line-2:     #b3c5dc;
+
+  --bone:       #0a1f3f;
+  --bone-dim:   #3a4f73;
+  --bone-quiet: #6b7d99;
+  --bone-faint: #a8b4c8;
+
+  --jade:       #1d4a8a;     /* primary accent — biology, precision */
+  --jade-deep:  #0a2b5c;
+  --jade-glow:  rgba(29, 74, 138, 0.18);
+
+  --amber:      #c87a2c;     /* secondary — investor-grade warmth */
+  --amber-deep: #8a4f15;
+
+  --crimson:    #c14a3a;     /* contrast — for "loss" / "traditional" */
+  --crimson-deep: #7a2818;
+
+  --serif:  'Fraunces', 'Iowan Old Style', Georgia, serif;
+  --sans:   'Geist', 'Helvetica Neue', Arial, sans-serif;
+  --mono:   'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  --max:    1320px;
+  --gutter: clamp(20px, 4vw, 56px);
+  --r-sm:   3px;
+  --r-md:   6px;
+  --r-lg:   12px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+*::selection { background: var(--jade); color: var(--ink); }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--ink);
+  color: var(--bone);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.55;
+  font-weight: 400;
+  font-feature-settings: "ss01", "ss02", "cv11";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Atmospheric grain overlay */
+body::before {
+  content:"";
+  position: fixed; inset: 0;
+  background-image:
+    radial-gradient(1px 1px at 23% 17%, rgba(10, 31, 63, 0.04) 0, transparent 1px),
+    radial-gradient(1px 1px at 67% 83%, rgba(10, 31, 63, 0.032) 0, transparent 1px),
+    radial-gradient(1px 1px at 89% 41%, rgba(10, 31, 63, 0.04) 0, transparent 1px),
+    radial-gradient(1px 1px at 12% 64%, rgba(10, 31, 63, 0.032) 0, transparent 1px);
+  background-size: 240px 240px, 200px 200px, 280px 280px, 220px 220px;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.6;
+}
+
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+
+/* Type system */
+.serif { font-family: var(--serif); font-optical-sizing: auto; }
+.mono  { font-family: var(--mono); font-feature-settings: "ss01"; }
+
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--jade);
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.eyebrow::before {
+  content: "";
+  width: 18px; height: 1px;
+  background: var(--jade);
+  display: inline-block;
+}
+.eyebrow.amber { color: var(--amber); }
+.eyebrow.amber::before { background: var(--amber); }
+.eyebrow.bone { color: var(--bone-dim); }
+.eyebrow.bone::before { background: var(--bone-quiet); }
+
+h1, h2, h3, h4 { font-family: var(--serif); font-weight: 380; letter-spacing: -0.015em; line-height: 1.05; }
+h1 em, h2 em, h3 em { font-style: italic; font-weight: 380; color: var(--jade); font-variation-settings: "SOFT" 30; }
+
+.h-display { font-size: clamp(46px, 7.4vw, 116px); font-weight: 340; letter-spacing: -0.025em; line-height: 0.96; }
+.h-1       { font-size: clamp(38px, 5.4vw, 78px); font-weight: 360; line-height: 1.02; }
+.h-2       { font-size: clamp(30px, 3.8vw, 54px); font-weight: 380; line-height: 1.06; }
+.h-3       { font-size: clamp(22px, 2.4vw, 32px); font-weight: 400; line-height: 1.18; }
+.h-4       { font-size: 19px; font-weight: 460; line-height: 1.3; }
+
+.lede { font-size: clamp(17px, 1.4vw, 21px); line-height: 1.5; color: var(--bone-dim); font-weight: 300; }
+
+p { color: var(--bone-dim); }
+p strong { color: var(--bone); font-weight: 500; }
+
+/* Layout */
+.container { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); position: relative; z-index: 2; }
+.section   { padding: clamp(80px, 10vw, 160px) 0; position: relative; z-index: 2; }
+.section.tight { padding: clamp(60px, 7vw, 100px) 0; }
+
+.section-meta {
+  display: flex; align-items: baseline; gap: 28px;
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+  margin-bottom: 56px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--bone-quiet);
+  text-transform: uppercase;
+}
+.section-meta .label { color: var(--jade); }
+.section-meta .num   { color: var(--bone-dim); margin-left: auto; }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 14px 22px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 500;
+  border-radius: var(--r-md);
+  transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+  border: 1px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn-primary {
+  background: var(--jade);
+  color: var(--ink);
+}
+.btn-primary:hover { background: var(--bone); transform: translateY(-1px); }
+
+.btn-ghost {
+  border-color: var(--line-2);
+  color: var(--bone);
+}
+.btn-ghost:hover { border-color: var(--jade); color: var(--jade); }
+
+.btn-amber {
+  background: transparent;
+  border-color: var(--amber);
+  color: var(--amber);
+}
+.btn-amber:hover { background: var(--amber); color: var(--ink); }
+
+.btn .arrow { transition: transform 0.25s ease; }
+.btn:hover .arrow { transform: translateX(4px); }
+
+/* Animations */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes drift {
+  0%   { transform: translateX(-100%); opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { transform: translateX(220%); opacity: 0; }
+}
+@keyframes pulse-soft {
+  0%,100% { opacity: 0.6; }
+  50%     { opacity: 1; }
+}
+@keyframes flowParticle {
+  0%   { transform: translateX(0); opacity: 0; }
+  8%   { opacity: 1; }
+  92%  { opacity: 1; }
+  100% { transform: translateX(540px); opacity: 0; }
+}
+@keyframes stickAndFade {
+  0%   { transform: translateX(0); opacity: 0; }
+  8%   { opacity: 1; }
+  40%  { transform: translateX(180px); opacity: 1; }
+  60%  { transform: translateX(180px); opacity: 1; }
+  100% { transform: translateX(180px); opacity: 0.4; }
+}
+@keyframes shortFragLoss {
+  0%   { transform: translate(0, 0); opacity: 0; }
+  10%  { opacity: 1; }
+  60%  { transform: translate(120px, 60px); opacity: 0.6; }
+  100% { transform: translate(240px, 130px); opacity: 0; }
+}
+
+[data-reveal] { opacity: 0; transform: translateY(28px); transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1); }
+[data-reveal].is-in { opacity: 1; transform: translateY(0); }
+[data-reveal-delay="1"] { transition-delay: 0.08s; }
+[data-reveal-delay="2"] { transition-delay: 0.16s; }
+[data-reveal-delay="3"] { transition-delay: 0.24s; }
+[data-reveal-delay="4"] { transition-delay: 0.32s; }
+[data-reveal-delay="5"] { transition-delay: 0.4s; }
+
+/* ─────────────── NAV ─────────────── */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 18px var(--gutter);
+  display: flex; align-items: center; gap: 36px;
+  transition: background 0.3s ease, border-color 0.3s ease, backdrop-filter 0.3s ease;
+  border-bottom: 1px solid transparent;
+}
+.nav.scrolled {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: saturate(140%) blur(14px);
+  -webkit-backdrop-filter: saturate(140%) blur(14px);
+  border-bottom-color: var(--line);
+  box-shadow: 0 1px 0 rgba(10, 31, 63, 0.04), 0 8px 32px -16px rgba(10, 31, 63, 0.08);
+}
+.brand { display: flex; align-items: center; gap: 12px; font-family: var(--serif); font-size: 22px; font-weight: 400; letter-spacing: -0.01em; color: var(--bone); }
+.brand-mark { width: 26px; height: 26px; }
+.brand-name { font-size: 19px; }
+.brand-tag { font-family: var(--mono); font-size: 10px; letter-spacing: 0.18em; color: var(--bone-quiet); text-transform: uppercase; padding-left: 12px; margin-left: 4px; border-left: 1px solid var(--line); }
+
+.nav-links { display: flex; gap: 4px; margin-left: auto; }
+.nav-links a {
+  padding: 8px 14px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--bone-dim);
+  border-radius: var(--r-sm);
+  transition: color 0.2s ease;
+  font-weight: 500;
+}
+.nav-links a:hover { color: var(--jade); }
+.nav-cta { padding: 9px 16px; background: var(--jade); color: var(--ink); border-radius: var(--r-md); font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; transition: all 0.2s ease; }
+.nav-cta:hover { background: var(--bone); }
+
+.nav-toggle { display: none; }
+
+@media (max-width: 980px) {
+  .nav-links, .nav-cta { display: none; }
+  .nav-toggle { display: flex; align-items: center; gap: 8px; margin-left: auto; font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--bone); }
+  .nav-toggle .bars { width: 22px; height: 12px; position: relative; }
+  .nav-toggle .bars::before, .nav-toggle .bars::after { content:""; position: absolute; left: 0; right: 0; height: 1.5px; background: var(--bone); }
+  .nav-toggle .bars::before { top: 2px; }
+  .nav-toggle .bars::after { bottom: 2px; }
+  .brand-tag { display: none; }
+}
+
+/* ─────────────── HERO ─────────────── */
+.hero {
+  min-height: 100vh;
+  padding: 160px 0 100px;
+  position: relative;
+  overflow: hidden;
+  display: flex; align-items: center;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.hero-bg::before {
+  content: "";
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 78% 40%, rgba(29, 74, 138, 0.12), transparent 60%),
+    radial-gradient(ellipse 60% 50% at 12% 90%, rgba(200, 122, 44, 0.08), transparent 60%),
+    linear-gradient(180deg, var(--ink) 0%, var(--ink-1) 100%);
+}
+.hero-bg::after {
+  content: "";
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(90deg, rgba(207, 220, 236, 0.56) 1px, transparent 1px),
+    linear-gradient(0deg, rgba(207, 220, 236, 0.36) 1px, transparent 1px);
+  background-size: 80px 80px;
+  mask-image: radial-gradient(ellipse 70% 70% at 50% 40%, black 50%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 40%, black 50%, transparent 100%);
+}
+
+.hero-inner { position: relative; z-index: 2; width: 100%; }
+
+.hero-issue {
+  display: flex; align-items: center; gap: 20px;
+  font-family: var(--mono); font-size: 11px;
+  letter-spacing: 0.16em;
+  color: var(--bone-quiet);
+  text-transform: uppercase;
+  margin-bottom: 36px;
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+.hero-issue .dot { width: 6px; height: 6px; background: var(--jade); border-radius: 50%; animation: pulse-soft 2.4s ease-in-out infinite; }
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+@media (max-width: 1100px) { .hero-grid { grid-template-columns: 1fr; gap: 60px; } }
+
+.hero-headline {
+  font-family: var(--serif);
+  font-size: clamp(46px, 7.4vw, 116px);
+  font-weight: 340;
+  letter-spacing: -0.028em;
+  line-height: 0.94;
+  color: var(--bone);
+}
+.hero-headline em {
+  font-style: italic;
+  color: var(--jade);
+  font-variation-settings: "SOFT" 40;
+  font-weight: 360;
+}
+.hero-sub {
+  margin-top: 36px;
+  max-width: 540px;
+  font-size: clamp(17px, 1.35vw, 20px);
+  line-height: 1.55;
+  color: var(--bone-dim);
+  font-weight: 300;
+}
+.hero-sub strong { color: var(--bone); font-weight: 500; }
+
+.hero-actions { margin-top: 44px; display: flex; gap: 14px; flex-wrap: wrap; }
+
+.hero-meta {
+  margin-top: 64px;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px;
+  border-top: 1px solid var(--line);
+  padding-top: 28px;
+}
+.hero-meta-item .num {
+  font-family: var(--serif); font-size: clamp(28px, 3vw, 38px); font-weight: 360; color: var(--jade); display: block;
+}
+.hero-meta-item .lab { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--bone-quiet); margin-top: 6px; }
+
+/* Hero visual — molecular flow animation */
+.hero-vis {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  max-width: 540px;
+  margin-left: auto;
+  width: 100%;
+}
+.hero-vis-frame {
+  position: absolute; inset: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background:
+    radial-gradient(circle at 50% 50%, rgba(29, 74, 138, 0.06), transparent 65%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.85), rgba(232, 240, 250, 0.55));
+  backdrop-filter: blur(2px);
+  box-shadow: 0 1px 0 rgba(255,255,255,0.9) inset, 0 30px 60px -30px rgba(10, 31, 63, 0.15);
+  overflow: hidden;
+}
+
+.hero-vis-corner {
+  position: absolute;
+  width: 14px; height: 14px;
+  border: 1px solid var(--jade);
+}
+.hero-vis-corner.tl { top: -1px; left: -1px; border-right: none; border-bottom: none; }
+.hero-vis-corner.tr { top: -1px; right: -1px; border-left: none; border-bottom: none; }
+.hero-vis-corner.bl { bottom: -1px; left: -1px; border-right: none; border-top: none; }
+.hero-vis-corner.br { bottom: -1px; right: -1px; border-left: none; border-top: none; }
+
+.hero-vis-label {
+  position: absolute;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--bone-quiet);
+}
+.hero-vis-label.top { top: 18px; left: 22px; }
+.hero-vis-label.tr  { top: 18px; right: 22px; color: var(--jade); }
+.hero-vis-label.bot { bottom: 18px; left: 22px; color: var(--bone-quiet); }
+.hero-vis-label.br  { bottom: 18px; right: 22px; color: var(--amber); }
+
+/* ─────────────── PLATFORM PRINCIPLE ─────────────── */
+.principle-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+@media (max-width: 1000px) { .principle-grid { grid-template-columns: 1fr; gap: 48px; } }
+
+.principle-headline {
+  font-family: var(--serif);
+  font-size: clamp(34px, 4.4vw, 64px);
+  font-weight: 340;
+  letter-spacing: -0.022em;
+  line-height: 1.02;
+}
+.principle-headline em { font-style: italic; color: var(--jade); }
+
+.principle-body p { font-size: 17px; line-height: 1.65; margin-bottom: 22px; }
+.principle-body p:last-child { margin-bottom: 0; }
+
+.principle-quote {
+  margin-top: 36px;
+  padding: 28px 30px;
+  border-left: 2px solid var(--jade);
+  background: rgba(29, 74, 138, 0.03);
+  font-family: var(--serif);
+  font-size: 19px;
+  font-weight: 380;
+  font-style: italic;
+  line-height: 1.45;
+  color: var(--bone);
+}
+
+.kw-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px 24px; margin-top: 32px; padding-top: 28px; border-top: 1px solid var(--line); }
+.kw-list .kw { display: flex; align-items: baseline; gap: 12px; font-family: var(--mono); font-size: 12px; color: var(--bone-dim); letter-spacing: 0.04em; }
+.kw-list .kw::before { content: ""; flex: none; width: 6px; height: 6px; background: var(--jade); border-radius: 50%; transform: translateY(-1px); }
+
+/* ─────────────── MECHANISM COMPARISON ─────────────── */
+.mech-section { background: linear-gradient(180deg, var(--ink) 0%, var(--ink-1) 50%, var(--ink) 100%); }
+
+.mech-header { text-align: center; max-width: 820px; margin: 0 auto 80px; }
+.mech-header .h-2 { margin: 18px 0 22px; }
+.mech-header .lede { margin: 0 auto; max-width: 640px; }
+
+.mech-compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+@media (max-width: 980px) { .mech-compare { grid-template-columns: 1fr; } }
+
+.mech-panel {
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--ink-1);
+  overflow: hidden;
+  position: relative;
+}
+.mech-panel.right { border-color: var(--jade-deep); box-shadow: 0 0 0 1px rgba(29, 74, 138, 0.15), 0 30px 80px -40px rgba(29, 74, 138, 0.25); }
+
+.mech-panel-head {
+  padding: 24px 28px 20px;
+  border-bottom: 1px solid var(--line);
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+}
+.mech-panel.right .mech-panel-head { border-color: rgba(29, 74, 138, 0.18); background: rgba(29, 74, 138, 0.025); }
+
+.mech-tag {
+  font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 600;
+  padding: 5px 9px; border-radius: var(--r-sm);
+}
+.mech-tag.legacy { background: rgba(193, 74, 58, 0.12); color: var(--crimson); }
+.mech-tag.new    { background: var(--jade); color: var(--ink); }
+
+.mech-panel h3 { font-family: var(--serif); font-size: 24px; font-weight: 400; }
+.mech-panel.right h3 { color: var(--bone); }
+.mech-panel.right h3 em { color: var(--jade); font-style: italic; }
+
+.mech-vis {
+  height: 280px;
+  position: relative;
+  background: radial-gradient(ellipse at center, rgba(10, 31, 63, 0.04), transparent 70%);
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+}
+.mech-panel.right .mech-vis { border-color: rgba(29, 74, 138, 0.12); }
+
+.mech-stats {
+  padding: 22px 28px;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px;
+  border-bottom: 1px solid var(--line);
+}
+.mech-panel.right .mech-stats { border-color: rgba(29, 74, 138, 0.12); }
+.mech-stat .v { font-family: var(--serif); font-size: 26px; font-weight: 380; color: var(--bone); }
+.mech-panel.right .mech-stat .v { color: var(--jade); }
+.mech-panel.left .mech-stat .v  { color: var(--crimson); }
+.mech-stat .l { font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--bone-quiet); margin-top: 4px; }
+
+.mech-list { padding: 24px 28px 28px; }
+.mech-list li {
+  list-style: none;
+  position: relative;
+  padding: 8px 0 8px 26px;
+  font-size: 14.5px;
+  color: var(--bone-dim);
+  line-height: 1.5;
+  border-bottom: 1px dashed var(--line);
+}
+.mech-list li:last-child { border-bottom: none; }
+.mech-list li::before {
+  position: absolute; left: 0; top: 11px;
+  width: 14px; height: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--mono); font-size: 14px; font-weight: 700;
+}
+.mech-panel.left  .mech-list li::before { content: "−"; color: var(--crimson); }
+.mech-panel.right .mech-list li::before { content: "+"; color: var(--jade); }
+
+.mech-callout {
+  margin-top: 60px;
+  text-align: center;
+  font-family: var(--serif);
+  font-size: clamp(20px, 2.2vw, 30px);
+  font-weight: 380;
+  font-style: italic;
+  color: var(--bone-dim);
+  letter-spacing: -0.01em;
+}
+.mech-callout strong { color: var(--bone); font-style: normal; font-weight: 460; }
+
+/* ─────────────── METRICS BAND ─────────────── */
+.metrics-band {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--ink-1);
+  padding: 60px 0;
+}
+.metrics-band-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px;
+}
+@media (max-width: 900px) { .metrics-band-grid { grid-template-columns: repeat(2, 1fr); } }
+.metric { padding: 4px 0; }
+.metric .v { font-family: var(--serif); font-size: clamp(36px, 4vw, 56px); font-weight: 360; color: var(--bone); line-height: 1; letter-spacing: -0.02em; }
+.metric .v em { font-style: italic; color: var(--jade); }
+.metric .v sup { font-size: 0.5em; vertical-align: top; color: var(--bone-quiet); margin-left: 4px; }
+.metric .l { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--bone-quiet); margin-top: 14px; line-height: 1.4; }
+.metric .d { font-size: 13px; color: var(--bone-dim); margin-top: 10px; line-height: 1.45; }
+
+/* ─────────────── SAMPLE UNIVERSALITY ─────────────── */
+.sample-section { position: relative; }
+
+.sample-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0;
+  margin-top: 60px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+}
+@media (max-width: 1100px) { .sample-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 600px)  { .sample-grid { grid-template-columns: repeat(2, 1fr); } }
+
+.sample {
+  padding: 28px 22px 26px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  display: flex; flex-direction: column; gap: 14px;
+  transition: background 0.3s ease;
+  position: relative;
+  background: var(--ink-1);
+}
+.sample:hover { background: var(--ink-2); }
+.sample::after {
+  content: "";
+  position: absolute; left: 0; right: 0; bottom: 0;
+  height: 2px; background: var(--jade);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.4s ease;
+}
+.sample:hover::after { transform: scaleX(1); }
+
+.sample-icon {
+  width: 32px; height: 32px;
+  color: var(--jade);
+}
+.sample-name { font-family: var(--serif); font-size: 17px; font-weight: 420; color: var(--bone); }
+.sample-cat  { font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--bone-quiet); }
+
+/* ─────────────── TACHYNA FLAGSHIP ─────────────── */
+.flagship-section {
+  background:
+    radial-gradient(ellipse 50% 60% at 80% 20%, rgba(200, 122, 44, 0.05), transparent 70%),
+    radial-gradient(ellipse 50% 60% at 10% 80%, rgba(29, 74, 138, 0.06), transparent 70%),
+    var(--ink);
+  border-top: 1px solid var(--line);
+}
+.flagship-header { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: end; margin-bottom: 70px; }
+@media (max-width: 1000px) { .flagship-header { grid-template-columns: 1fr; gap: 28px; align-items: start; } }
+
+.flagship-title {
+  font-family: var(--serif);
+  font-size: clamp(40px, 5.6vw, 80px);
+  font-weight: 340;
+  letter-spacing: -0.025em;
+  line-height: 0.98;
+  margin-top: 18px;
+}
+.flagship-title em { font-style: italic; color: var(--amber); font-variation-settings: "SOFT" 30; }
+
+.flagship-deck {
+  font-family: var(--serif);
+  font-size: 18px;
+  font-style: italic;
+  font-weight: 360;
+  color: var(--bone-dim);
+  line-height: 1.5;
+  padding-left: 24px;
+  border-left: 1px solid var(--line-2);
+}
+
+/* TachyNA performance grid */
+.perf-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 40px;
+  align-items: stretch;
+}
+@media (max-width: 1000px) { .perf-grid { grid-template-columns: 1fr; } }
+
+.perf-chart {
+  background: var(--ink-1);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: 32px 32px 28px;
+  position: relative;
+}
+.perf-chart-head {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.perf-chart-head h4 { font-family: var(--serif); font-size: 22px; font-weight: 400; color: var(--bone); }
+.perf-chart-head .meta { font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--bone-quiet); }
+.perf-chart-deck { font-size: 13.5px; color: var(--bone-dim); margin-bottom: 24px; max-width: 480px; }
+
+.perf-legend { display: flex; gap: 22px; margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); }
+.perf-legend .key { display: flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 11px; color: var(--bone-dim); letter-spacing: 0.04em; }
+.perf-legend .swatch { width: 14px; height: 14px; border-radius: 3px; }
+
+.perf-features {
+  display: flex; flex-direction: column; gap: 16px;
+}
+.perf-feat {
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: 22px 24px;
+  background: var(--ink-1);
+  transition: border-color 0.3s ease;
+}
+.perf-feat:hover { border-color: var(--jade); }
+.perf-feat .pf-num { font-family: var(--mono); font-size: 10px; letter-spacing: 0.16em; color: var(--jade); font-weight: 600; }
+.perf-feat .pf-h { font-family: var(--serif); font-size: 19px; font-weight: 420; color: var(--bone); margin: 6px 0 6px; }
+.perf-feat .pf-d { font-size: 13.5px; color: var(--bone-dim); line-height: 1.5; }
+
+/* ─────────────── PRODUCT FORMATS ─────────────── */
+.formats-section { background: var(--ink-1); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.formats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-top: 60px;
+}
+@media (max-width: 1100px) { .formats-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px)  { .formats-grid { grid-template-columns: 1fr; } }
+
+.format-card {
+  background: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: 28px 26px 30px;
+  position: relative;
+  display: flex; flex-direction: column;
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.3s ease;
+  overflow: hidden;
+}
+.format-card::before {
+  content: "";
+  position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: var(--jade);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.format-card:hover { transform: translateY(-6px); border-color: var(--line-2); }
+.format-card:hover::before { transform: scaleX(1); }
+
+.format-illu { height: 130px; margin-bottom: 24px; display: flex; align-items: center; justify-content: center; position: relative; }
+.format-num { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.16em; color: var(--jade); font-weight: 600; }
+.format-name { font-family: var(--serif); font-size: 22px; font-weight: 420; color: var(--bone); margin: 8px 0 10px; }
+.format-desc { font-size: 13.5px; color: var(--bone-dim); line-height: 1.55; flex: 1; }
+.format-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; }
+.format-tag {
+  font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 4px 8px; border: 1px solid var(--line-2); border-radius: var(--r-sm); color: var(--bone-dim);
+}
+.format-tag.amber { color: var(--amber); border-color: rgba(200, 122, 44, 0.4); }
+
+/* ─────────────── COMMERCIALIZATION ─────────────── */
+.commerc-section { position: relative; }
+
+.commerc-track {
+  margin-top: 64px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  position: relative;
+}
+@media (max-width: 900px) { .commerc-track { grid-template-columns: 1fr; } }
+
+.commerc-track::before {
+  content: "";
+  position: absolute;
+  top: 38px; left: 8%; right: 8%;
+  height: 1px;
+  background: linear-gradient(90deg, var(--jade) 0%, var(--jade) 33%, var(--amber) 66%, var(--amber-deep) 100%);
+  z-index: 0;
+}
+@media (max-width: 900px) { .commerc-track::before { display: none; } }
+
+.commerc-step { position: relative; z-index: 1; padding-top: 0; }
+
+.commerc-step-marker {
+  width: 76px; height: 76px;
+  border-radius: 50%;
+  background: var(--ink);
+  border: 1px solid var(--line);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 24px;
+  position: relative;
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; color: var(--jade); font-weight: 600;
+  transition: all 0.3s ease;
+}
+.commerc-step.active .commerc-step-marker { background: var(--jade); color: var(--ink); border-color: var(--jade); box-shadow: 0 0 0 6px rgba(29, 74, 138, 0.15); }
+.commerc-step.future .commerc-step-marker { color: var(--amber); }
+.commerc-step.next   .commerc-step-marker { color: var(--amber); border-color: var(--amber-deep); }
+
+.commerc-step h3 { font-family: var(--serif); font-size: 28px; font-weight: 400; margin-bottom: 8px; }
+.commerc-step .label { font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--bone-quiet); margin-bottom: 8px; }
+.commerc-step .stage-tag { display: inline-block; font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; padding: 4px 8px; border-radius: var(--r-sm); margin-bottom: 14px; }
+.commerc-step.active .stage-tag { background: var(--jade); color: var(--ink); }
+.commerc-step.next .stage-tag   { background: rgba(200, 122, 44, 0.12); color: var(--amber); border: 1px solid rgba(200, 122, 44, 0.3); }
+.commerc-step.future .stage-tag { background: rgba(200, 122, 44, 0.06); color: var(--amber); border: 1px solid rgba(200, 122, 44, 0.2); }
+.commerc-step p { font-size: 14px; line-height: 1.55; color: var(--bone-dim); }
+
+/* ─────────────── CREDIBILITY / CONFERENCES ─────────────── */
+.cred-section { background: var(--ink-1); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.cred-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 80px; align-items: center; }
+@media (max-width: 1000px) { .cred-grid { grid-template-columns: 1fr; gap: 48px; } }
+
+.conf-list { display: flex; flex-direction: column; gap: 0; border-top: 1px solid var(--line); margin-top: 36px; }
+.conf-row {
+  display: grid;
+  grid-template-columns: 90px 1fr auto;
+  gap: 24px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line);
+  align-items: baseline;
+  transition: background 0.25s ease;
+}
+.conf-row:hover { background: var(--ink-2); padding-left: 14px; padding-right: 14px; margin: 0 -14px; border-radius: var(--r-sm); }
+.conf-row .yr { font-family: var(--mono); font-size: 13px; color: var(--jade); letter-spacing: 0.1em; }
+.conf-row .name { font-family: var(--serif); font-size: 22px; font-weight: 400; color: var(--bone); }
+.conf-row .name span { display: block; font-family: var(--sans); font-size: 12.5px; color: var(--bone-quiet); margin-top: 4px; font-weight: 400; }
+.conf-row .loc { font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; color: var(--bone-dim); text-transform: uppercase; text-align: right; }
+
+/* ─────────────── PARTNERSHIPS ─────────────── */
+.partners-section { padding-top: 0; }
+.partners-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 50px;
+}
+@media (max-width: 900px) { .partners-grid { grid-template-columns: 1fr; } }
+
+.partner-card {
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: 38px 36px 36px;
+  background: linear-gradient(180deg, var(--ink-1), var(--ink));
+  position: relative;
+  overflow: hidden;
+}
+.partner-card .pc-eyebrow { color: var(--jade); }
+.partner-card.amber .pc-eyebrow { color: var(--amber); }
+.partner-card h3 { font-family: var(--serif); font-size: 30px; font-weight: 400; margin: 14px 0 16px; }
+.partner-card h3 em { font-style: italic; color: var(--jade); }
+.partner-card.amber h3 em { color: var(--amber); }
+.partner-card p { font-size: 15px; line-height: 1.6; margin-bottom: 22px; }
+
+.partner-perks { list-style: none; padding: 0; margin-bottom: 26px; }
+.partner-perks li { padding: 10px 0 10px 22px; position: relative; font-size: 14px; color: var(--bone-dim); border-bottom: 1px dashed var(--line); }
+.partner-perks li:last-child { border-bottom: none; }
+.partner-perks li::before { content: "→"; position: absolute; left: 0; color: var(--jade); font-family: var(--mono); }
+.partner-card.amber .partner-perks li::before { color: var(--amber); }
+
+/* ─────────────── INVESTOR BAND ─────────────── */
+.investor-section {
+  background:
+    linear-gradient(180deg, var(--ink) 0%, var(--ink-2) 100%);
+  position: relative;
+  overflow: hidden;
+}
+.investor-section::before {
+  content: "";
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 75% 30%, rgba(200, 122, 44, 0.08), transparent 70%),
+    radial-gradient(ellipse 60% 50% at 20% 80%, rgba(29, 74, 138, 0.06), transparent 70%);
+}
+
+.invest-grid {
+  display: grid; grid-template-columns: 1fr 1.4fr; gap: 80px;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+@media (max-width: 1000px) { .invest-grid { grid-template-columns: 1fr; gap: 48px; } }
+
+.invest-pull {
+  font-family: var(--serif);
+  font-size: clamp(36px, 4.6vw, 64px);
+  line-height: 1.02;
+  font-weight: 340;
+  letter-spacing: -0.022em;
+}
+.invest-pull em { font-style: italic; color: var(--amber); font-variation-settings: "SOFT" 30; }
+
+.invest-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+.invest-stat {
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: 26px 24px;
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(4px);
+  box-shadow: 0 1px 0 rgba(255,255,255,0.9) inset;
+}
+.invest-stat .v { font-family: var(--serif); font-size: 36px; font-weight: 360; color: var(--bone); line-height: 1; }
+.invest-stat .v em { font-style: italic; color: var(--amber); }
+.invest-stat .l { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--bone-quiet); margin-top: 12px; }
+.invest-stat .d { font-size: 13px; color: var(--bone-dim); margin-top: 8px; line-height: 1.5; }
+
+/* ─────────────── RESOURCES ─────────────── */
+.resources-section { border-top: 1px solid var(--line); }
+.resources-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  margin-top: 60px;
+}
+@media (max-width: 900px) { .resources-grid { grid-template-columns: 1fr; } }
+
+.res-card {
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: 28px 28px 26px;
+  background: var(--ink-1);
+  display: flex; flex-direction: column;
+  transition: all 0.3s ease;
+  position: relative;
+}
+.res-card:hover { border-color: var(--jade); transform: translateY(-3px); }
+
+.res-card .res-icon { width: 36px; height: 36px; color: var(--jade); margin-bottom: 24px; }
+.res-card .res-type { font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--bone-quiet); }
+.res-card h4 { font-family: var(--serif); font-size: 21px; font-weight: 420; color: var(--bone); margin: 8px 0 12px; line-height: 1.2; }
+.res-card p { font-size: 13.5px; color: var(--bone-dim); line-height: 1.5; flex: 1; margin-bottom: 22px; }
+.res-card .res-link {
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--jade); display: inline-flex; align-items: center; gap: 8px;
+  font-weight: 600;
+}
+.res-card .res-link svg { transition: transform 0.25s ease; }
+.res-card:hover .res-link svg { transform: translateX(4px); }
+.res-card .meta { display: flex; gap: 12px; font-family: var(--mono); font-size: 10px; color: var(--bone-quiet); letter-spacing: 0.1em; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
+
+/* ─────────────── DEMO REQUEST FORM ─────────────── */
+.form-section {
+  background: var(--ink-1);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.form-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 80px; align-items: start; }
+@media (max-width: 1000px) { .form-grid { grid-template-columns: 1fr; gap: 48px; } }
+
+.form-pitch h2 { font-family: var(--serif); font-size: clamp(34px, 4.4vw, 56px); font-weight: 340; line-height: 1.02; letter-spacing: -0.022em; }
+.form-pitch h2 em { font-style: italic; color: var(--jade); }
+.form-pitch .lede { margin-top: 22px; max-width: 440px; }
+.form-pitch ul { list-style: none; margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--line); }
+.form-pitch li { padding: 10px 0; padding-left: 22px; position: relative; font-size: 14px; color: var(--bone-dim); }
+.form-pitch li::before { content: "✓"; position: absolute; left: 0; color: var(--jade); font-weight: 700; font-family: var(--mono); }
+
+.demo-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.demo-form .full { grid-column: 1 / -1; }
+.field { display: flex; flex-direction: column; gap: 8px; }
+.field label { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--bone-quiet); font-weight: 500; }
+.field label .req { color: var(--jade); margin-left: 4px; }
+.field input, .field select, .field textarea {
+  background: var(--ink);
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-sm);
+  padding: 14px 14px;
+  color: var(--bone);
+  font-family: var(--sans);
+  font-size: 14.5px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.field textarea { resize: vertical; min-height: 110px; font-family: var(--sans); }
+.field input:focus, .field select:focus, .field textarea:focus {
+  outline: none;
+  border-color: var(--jade);
+  box-shadow: 0 0 0 3px var(--jade-glow);
+}
+.field input::placeholder, .field textarea::placeholder { color: var(--bone-faint); }
+.field select { appearance: none; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%231d4a8a' stroke-width='2'><polyline points='6 9 12 15 18 9'/></svg>"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 40px; }
+
+.choice-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.choice {
+  position: relative;
+  display: flex; align-items: center;
+  padding: 9px 14px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-sm);
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em;
+  color: var(--bone-dim);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  user-select: none;
+}
+.choice input { position: absolute; opacity: 0; pointer-events: none; }
+.choice:has(input:checked) { background: var(--jade); color: var(--ink); border-color: var(--jade); font-weight: 600; }
+.choice:hover { border-color: var(--jade); color: var(--jade); }
+.choice:has(input:checked):hover { color: var(--ink); }
+
+.form-note { grid-column: 1 / -1; font-family: var(--mono); font-size: 11px; color: var(--bone-quiet); letter-spacing: 0.04em; line-height: 1.5; margin-top: 6px; }
+
+.form-submit { grid-column: 1 / -1; margin-top: 12px; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+.form-success { display: none; padding: 18px 22px; background: rgba(29, 74, 138, 0.08); border: 1px solid var(--jade-deep); border-radius: var(--r-md); color: var(--jade); font-family: var(--mono); font-size: 13px; line-height: 1.5; grid-column: 1 / -1; }
+.form-success.show { display: block; }
+
+/* ─────────────── COMPANY / LEGACY ─────────────── */
+.company-section { position: relative; }
+.company-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 80px;
+  align-items: start;
+}
+@media (max-width: 1000px) { .company-grid { grid-template-columns: 1fr; gap: 48px; } }
+
+.company-pitch h2 {
+  font-family: var(--serif); font-size: clamp(34px, 4.4vw, 56px); font-weight: 340;
+  letter-spacing: -0.022em; line-height: 1.02;
+}
+.company-pitch h2 em { font-style: italic; color: var(--jade); }
+.company-pitch p { margin-top: 22px; font-size: 16px; line-height: 1.65; }
+.company-pitch p:last-child { margin-bottom: 0; }
+
+.legacy-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+@media (max-width: 540px) { .legacy-grid { grid-template-columns: 1fr; } }
+
+.legacy-card {
+  padding: 22px 22px 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--ink-1);
+  transition: border-color 0.3s ease;
+}
+.legacy-card:hover { border-color: var(--line-2); }
+.legacy-card .lc-num { font-family: var(--mono); font-size: 10px; color: var(--bone-quiet); letter-spacing: 0.12em; }
+.legacy-card h4 { font-family: var(--serif); font-size: 19px; font-weight: 420; color: var(--bone); margin: 8px 0 8px; line-height: 1.25; }
+.legacy-card p { font-size: 13px; color: var(--bone-dim); line-height: 1.5; }
+
+/* ─────────────── FOOTER ─────────────── */
+.footer {
+  background: var(--ink);
+  border-top: 1px solid var(--line);
+  padding: 80px 0 32px;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 60px;
+  margin-bottom: 60px;
+}
+@media (max-width: 900px) { .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; } }
+@media (max-width: 540px) { .footer-grid { grid-template-columns: 1fr; gap: 36px; } }
+
+.footer-brand .brand { margin-bottom: 22px; }
+.footer-brand p { font-size: 13.5px; color: var(--bone-dim); max-width: 360px; line-height: 1.6; }
+.footer-addr {
+  margin-top: 22px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--bone-quiet);
+  line-height: 1.7;
+  letter-spacing: 0.02em;
+}
+.footer-addr strong { color: var(--bone); font-weight: 500; display: block; margin-bottom: 6px; letter-spacing: 0.04em; }
+
+.footer-col h5 {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--jade);
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+.footer-col ul { list-style: none; }
+.footer-col li { padding: 6px 0; }
+.footer-col a { color: var(--bone-dim); font-size: 14px; transition: color 0.2s ease; }
+.footer-col a:hover { color: var(--bone); }
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 18px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--bone-quiet);
+}
+.footer-bottom .legal { display: flex; gap: 18px; }
+.footer-bottom a:hover { color: var(--bone); }
+
+.footer-disclaimer {
+  margin-top: 24px; padding-top: 20px; border-top: 1px dashed var(--line);
+  font-family: var(--mono); font-size: 10.5px; line-height: 1.65;
+  color: var(--bone-faint); letter-spacing: 0.02em; max-width: 920px;
+}
+
+/* Utility */
+.center-text { text-align: center; }
+.flex { display: flex; }
+
+/* Mobile menu */
+.mobile-menu {
+  display: none;
+  position: fixed; top: 0; right: 0; bottom: 0;
+  width: 320px; max-width: 90vw;
+  background: var(--ink-2);
+  border-left: 1px solid var(--line);
+  padding: 80px 36px 36px;
+  z-index: 99;
+  transform: translateX(100%);
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.mobile-menu.open { transform: translateX(0); }
+.mobile-menu a { display: block; padding: 14px 0; font-family: var(--mono); font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--bone); border-bottom: 1px solid var(--line); }
+.mobile-menu a:hover { color: var(--jade); }
+@media (max-width: 980px) { .mobile-menu { display: block; } }
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════ NAV ═══════════════════════════════════ -->
+<nav class="nav" id="nav">
+  <a class="brand" href="#top">
+    <svg class="brand-mark" viewBox="0 0 32 32" fill="none">
+      <circle cx="16" cy="16" r="15" stroke="#1d4a8a" stroke-width="1.2"/>
+      <path d="M5 16 Q10 10 16 16 T27 16" stroke="#1d4a8a" stroke-width="1.4" fill="none"/>
+      <path d="M5 19 Q10 13 16 19 T27 19" stroke="#1d4a8a" stroke-width="1.4" fill="none" opacity="0.55"/>
+      <circle cx="9"  cy="16" r="1.6" fill="#c87a2c"/>
+      <circle cx="22" cy="16" r="1.6" fill="#1d4a8a"/>
+    </svg>
+    <span class="brand-name">Biomics</span>
+    <span class="brand-tag">NA-DP™ Platform</span>
+  </a>
+
+  <div class="nav-links">
+    <a href="#technology">Technology</a>
+    <a href="#mechanism">Mechanism</a>
+    <a href="#applications">Applications</a>
+    <a href="#tachyna">TachyNA™</a>
+    <a href="#commercialization">Pipeline</a>
+    <a href="#partners">Partners</a>
+    <a href="#company">Company</a>
+  </div>
+
+  <a class="nav-cta" href="#demo">Request Demo Kit →</a>
+
+  <button class="nav-toggle" id="navToggle" aria-label="Open menu">
+    Menu <span class="bars"></span>
+  </button>
+</nav>
+
+<aside class="mobile-menu" id="mobileMenu">
+  <a href="#technology">Technology</a>
+  <a href="#mechanism">Mechanism</a>
+  <a href="#applications">Applications</a>
+  <a href="#tachyna">TachyNA™ cfDNA</a>
+  <a href="#commercialization">Pipeline</a>
+  <a href="#partners">Partners</a>
+  <a href="#investors">Investors</a>
+  <a href="#resources">Resources</a>
+  <a href="#company">Company</a>
+  <a href="#demo" style="color: var(--jade); margin-top: 12px;">Request Demo Kit →</a>
+</aside>
+
+<!-- ═══════════════════════════════════ HERO ═══════════════════════════════════ -->
+<section class="hero" id="top">
+  <div class="hero-bg">
+    <!-- Animated SVG flow particles overlay -->
+    <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:0.4;mix-blend-mode:screen;" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <radialGradient id="hg1" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#1d4a8a" stop-opacity="0.5"/>
+          <stop offset="100%" stop-color="#1d4a8a" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <g style="animation: pulse-soft 6s ease-in-out infinite;">
+        <circle cx="1280" cy="380" r="260" fill="url(#hg1)"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="container hero-inner">
+    <div class="hero-issue">
+      <span class="dot"></span>
+      <span>Vol. 02 · Issue 04</span>
+      <span>Universal Platform Technology</span>
+      <span style="margin-left:auto;">Biomics Inc. · est. 2001</span>
+    </div>
+
+    <div class="hero-grid">
+      <div>
+        <h1 class="hero-headline" data-reveal>
+          A new <em>physics</em> for nucleic&nbsp;acid purification.
+        </h1>
+        <p class="hero-sub" data-reveal data-reveal-delay="2">
+          <strong>NA-DP™ (Nucleic Acid Dynamic Pass)</strong> is a universal sample-preparation platform built on an adsorption–filtration architecture. Impurities are captured. Nucleic acids flow through. No binding. No competitive elution. No short-fragment loss.
+        </p>
+
+        <div class="hero-actions" data-reveal data-reveal-delay="3">
+          <a class="btn btn-primary" href="#technology">Explore the Platform <span class="arrow">→</span></a>
+          <a class="btn btn-ghost" href="#tachyna">See TachyNA™ cfDNA <span class="arrow">↓</span></a>
+        </div>
+
+        <div class="hero-meta" data-reveal data-reveal-delay="4">
+          <div class="hero-meta-item">
+            <span class="num">3–5<sup>min</sup></span>
+            <span class="lab">End-to-end workflow</span>
+          </div>
+          <div class="hero-meta-item">
+            <span class="num">50–150<sup>bp</sup></span>
+            <span class="lab">Short-fragment recovery</span>
+          </div>
+          <div class="hero-meta-item">
+            <span class="num">1<em>+</em></span>
+            <span class="lab">Universal sample types</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero visual: live flow animation showing Dynamic Pass principle -->
+      <div class="hero-vis" data-reveal data-reveal-delay="2">
+        <div class="hero-vis-frame">
+          <span class="hero-vis-corner tl"></span>
+          <span class="hero-vis-corner tr"></span>
+          <span class="hero-vis-corner bl"></span>
+          <span class="hero-vis-corner br"></span>
+
+          <span class="hero-vis-label top">Fig. 01</span>
+          <span class="hero-vis-label tr">NA-DP™</span>
+          <span class="hero-vis-label bot">Adsorption–Filtration</span>
+          <span class="hero-vis-label br">Live</span>
+
+          <svg viewBox="0 0 540 540" style="width:100%;height:100%;" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="memGrad" x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0%" stop-color="#1d4a8a" stop-opacity="0.8"/>
+                <stop offset="100%" stop-color="#0a2b5c" stop-opacity="0.4"/>
+              </linearGradient>
+              <radialGradient id="dnaGlow">
+                <stop offset="0%" stop-color="#1d4a8a" stop-opacity="0.9"/>
+                <stop offset="100%" stop-color="#1d4a8a" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+
+            <!-- Membrane / column body -->
+            <g opacity="0.9">
+              <!-- Outer cylinder -->
+              <rect x="180" y="120" width="180" height="320" rx="6" fill="none" stroke="#b3c5dc" stroke-width="1.5"/>
+              <!-- Inlet -->
+              <path d="M210 120 L210 80 L330 80 L330 120" fill="none" stroke="#b3c5dc" stroke-width="1.5"/>
+              <!-- Outlet drip -->
+              <path d="M210 440 L240 480 L300 480 L330 440" fill="none" stroke="#b3c5dc" stroke-width="1.5"/>
+
+              <!-- Membrane layers (multi-layer adsorption + filtration architecture) -->
+              <line x1="180" y1="200" x2="360" y2="200" stroke="#1d4a8a" stroke-width="0.6" stroke-dasharray="2 4"/>
+              <line x1="180" y1="240" x2="360" y2="240" stroke="#1d4a8a" stroke-width="0.6" stroke-dasharray="2 4"/>
+              <line x1="180" y1="280" x2="360" y2="280" stroke="#1d4a8a" stroke-width="0.6" stroke-dasharray="2 4"/>
+              <line x1="180" y1="320" x2="360" y2="320" stroke="#1d4a8a" stroke-width="0.6" stroke-dasharray="2 4"/>
+              <line x1="180" y1="360" x2="360" y2="360" stroke="#1d4a8a" stroke-width="0.6" stroke-dasharray="2 4"/>
+
+              <!-- Pore matrix dots -->
+              <g fill="#0a2b5c" opacity="0.45">
+                <circle cx="200" cy="220" r="1.2"/><circle cx="240" cy="220" r="1.2"/><circle cx="280" cy="220" r="1.2"/><circle cx="320" cy="220" r="1.2"/><circle cx="350" cy="220" r="1.2"/>
+                <circle cx="200" cy="260" r="1.2"/><circle cx="240" cy="260" r="1.2"/><circle cx="280" cy="260" r="1.2"/><circle cx="320" cy="260" r="1.2"/><circle cx="350" cy="260" r="1.2"/>
+                <circle cx="200" cy="300" r="1.2"/><circle cx="240" cy="300" r="1.2"/><circle cx="280" cy="300" r="1.2"/><circle cx="320" cy="300" r="1.2"/><circle cx="350" cy="300" r="1.2"/>
+                <circle cx="200" cy="340" r="1.2"/><circle cx="240" cy="340" r="1.2"/><circle cx="280" cy="340" r="1.2"/><circle cx="320" cy="340" r="1.2"/><circle cx="350" cy="340" r="1.2"/>
+              </g>
+            </g>
+
+            <!-- Adsorbed impurities trapped in membrane (pulse) -->
+            <g>
+              <circle cx="218" cy="232" r="3.6" fill="#c14a3a" opacity="0.7"><animate attributeName="opacity" values="0.5;0.9;0.5" dur="3s" repeatCount="indefinite"/></circle>
+              <circle cx="280" cy="218" r="3" fill="#c14a3a" opacity="0.55"><animate attributeName="opacity" values="0.4;0.8;0.4" dur="2.6s" repeatCount="indefinite" begin="0.5s"/></circle>
+              <circle cx="332" cy="262" r="4" fill="#8a4f15" opacity="0.6"><animate attributeName="opacity" values="0.5;0.85;0.5" dur="3.4s" repeatCount="indefinite" begin="1s"/></circle>
+              <circle cx="208" cy="290" r="2.8" fill="#c14a3a" opacity="0.5"><animate attributeName="opacity" values="0.4;0.75;0.4" dur="2.8s" repeatCount="indefinite" begin="0.3s"/></circle>
+              <circle cx="298" cy="312" r="3.4" fill="#8a4f15" opacity="0.65"><animate attributeName="opacity" values="0.5;0.85;0.5" dur="3.1s" repeatCount="indefinite" begin="0.7s"/></circle>
+              <circle cx="252" cy="346" r="3" fill="#c14a3a" opacity="0.5"><animate attributeName="opacity" values="0.4;0.75;0.4" dur="2.5s" repeatCount="indefinite" begin="1.2s"/></circle>
+              <circle cx="340" cy="332" r="2.4" fill="#8a4f15" opacity="0.55"><animate attributeName="opacity" values="0.4;0.7;0.4" dur="3.2s" repeatCount="indefinite"/></circle>
+            </g>
+
+            <!-- DNA particles flowing through (nucleic acids pass) -->
+            <g>
+              <g style="transform: translateY(-100px); animation: dnaFlow 5s linear infinite;">
+                <circle cx="240" cy="180" r="3.2" fill="#1d4a8a"/>
+              </g>
+              <g style="transform: translateY(-100px); animation: dnaFlow 5.5s linear infinite -0.8s;">
+                <circle cx="270" cy="180" r="2.8" fill="#1d4a8a"/>
+              </g>
+              <g style="transform: translateY(-100px); animation: dnaFlow 4.6s linear infinite -1.6s;">
+                <circle cx="300" cy="180" r="3" fill="#1d4a8a"/>
+              </g>
+              <g style="transform: translateY(-100px); animation: dnaFlow 6s linear infinite -2.4s;">
+                <circle cx="220" cy="180" r="2.4" fill="#1d4a8a"/>
+              </g>
+              <g style="transform: translateY(-100px); animation: dnaFlow 5.2s linear infinite -3.2s;">
+                <circle cx="320" cy="180" r="3.4" fill="#1d4a8a"/>
+              </g>
+              <g style="transform: translateY(-100px); animation: dnaFlow 4.8s linear infinite -4s;">
+                <circle cx="255" cy="180" r="2.6" fill="#1d4a8a"/>
+              </g>
+            </g>
+
+            <!-- Inlet annotation -->
+            <text x="270" y="68" font-family="Geist Mono, monospace" font-size="9" fill="#3a4f73" text-anchor="middle" letter-spacing="1.5">SAMPLE IN ↓</text>
+            <text x="270" y="510" font-family="Geist Mono, monospace" font-size="9" fill="#1d4a8a" text-anchor="middle" letter-spacing="1.5">PURE NA OUT ↓</text>
+
+            <!-- Side annotations -->
+            <line x1="380" y1="220" x2="430" y2="220" stroke="#cfdcec" stroke-width="0.6"/>
+            <text x="436" y="223" font-family="Geist Mono, monospace" font-size="8.5" fill="#3a4f73" letter-spacing="1.2">PROTEINS</text>
+            <line x1="380" y1="262" x2="430" y2="262" stroke="#cfdcec" stroke-width="0.6"/>
+            <text x="436" y="265" font-family="Geist Mono, monospace" font-size="8.5" fill="#3a4f73" letter-spacing="1.2">PIGMENTS</text>
+            <line x1="380" y1="320" x2="430" y2="320" stroke="#cfdcec" stroke-width="0.6"/>
+            <text x="436" y="323" font-family="Geist Mono, monospace" font-size="8.5" fill="#3a4f73" letter-spacing="1.2">DEBRIS</text>
+
+            <line x1="160" y1="222" x2="100" y2="222" stroke="#cfdcec" stroke-width="0.6"/>
+            <text x="92" y="225" font-family="Geist Mono, monospace" font-size="8.5" fill="#1d4a8a" text-anchor="end" letter-spacing="1.2">cfDNA</text>
+            <line x1="160" y1="262" x2="100" y2="262" stroke="#cfdcec" stroke-width="0.6"/>
+            <text x="92" y="265" font-family="Geist Mono, monospace" font-size="8.5" fill="#1d4a8a" text-anchor="end" letter-spacing="1.2">gDNA</text>
+            <line x1="160" y1="320" x2="100" y2="320" stroke="#cfdcec" stroke-width="0.6"/>
+            <text x="92" y="323" font-family="Geist Mono, monospace" font-size="8.5" fill="#1d4a8a" text-anchor="end" letter-spacing="1.2">RNA</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <style>
+    @keyframes dnaFlow {
+      0%   { transform: translateY(-100px); opacity: 0; }
+      8%   { opacity: 1; }
+      92%  { opacity: 1; }
+      100% { transform: translateY(320px); opacity: 0; }
+    }
+  </style>
+</section>
+
+
+
+
+<!-- ═══════════════════════════════════ PLATFORM PRINCIPLE ═══════════════════════════════════ -->
+<section class="section" id="technology">
+  <div class="container">
+    <div class="section-meta">
+      <span class="label">§ 01 — The Platform</span>
+      <span>NA-DP™ Architecture · Universal Nucleic Acid Sample Preparation</span>
+      <span class="num">FIG. 1.1 / 1.4</span>
+    </div>
+
+    <div class="principle-grid">
+      <div data-reveal>
+        <span class="eyebrow">Core technology</span>
+        <h2 class="principle-headline" style="margin-top: 22px;">
+          Most extraction kits are <em>plumbing</em>.<br>
+          NA-DP™ is an <em>architecture</em>.
+        </h2>
+      </div>
+
+      <div class="principle-body" data-reveal data-reveal-delay="2">
+        <p>For three decades, nucleic acid purification has rested on a single mechanism: <strong>silica binding under chaotropic salt</strong>. Lyse the sample, bind DNA to silica, wash twice, elute. Vendors like Qiagen and Thermo Fisher have refined this chemistry — but they have not changed it.</p>
+
+        <p>NA-DP™ inverts the logic. Rather than binding the analyte and washing the matrix, NA-DP <strong>adsorbs the matrix and lets the analyte pass through</strong>. Proteins, lipids, surfactants, pigments, polysaccharides, and inhibitors are selectively captured on a multi-layer functionalized membrane. Nucleic acids — long fragments, short fragments, plasmids, RNA — flow through, unaltered.</p>
+
+        <p>The consequence: no incomplete binding, no competitive adsorption, no elution loss, no reagent stack of buffers. A single dynamic pass replaces a five-step bind–wash–elute workflow.</p>
+
+        <div class="principle-quote">
+          "Adsorption captures impurities. Filtration recovers nucleic acids. The analyte never has to be released — because it was never captured in the first place."
+        </div>
+
+        <div class="kw-list">
+          <span class="kw">Universal compatibility</span>
+          <span class="kw">No chaotropic salt</span>
+          <span class="kw">No magnetic beads</span>
+          <span class="kw">No bind–wash–elute</span>
+          <span class="kw">All fragment sizes</span>
+          <span class="kw">Single-step workflow</span>
+          <span class="kw">Open architecture</span>
+          <span class="kw">Format-agnostic</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ MECHANISM COMPARISON ═══════════════════════════════════ -->
+<section class="section mech-section" id="mechanism">
+  <div class="container">
+    <div class="section-meta">
+      <span class="label">§ 02 — Mechanism</span>
+      <span>Comparative Architecture: Silica Bind–Wash–Elute vs. NA-DP™ Dynamic Pass</span>
+      <span class="num">FIG. 2.1 / 2.2</span>
+    </div>
+
+    <div class="mech-header" data-reveal>
+      <span class="eyebrow">Side-by-side</span>
+      <h2 class="h-2 serif" style="margin-top: 20px;">A different workflow because it is a <em>different physics</em>.</h2>
+      <p class="lede">Conventional silica chemistry is binding-limited. It is bottlenecked by competitive adsorption between the analyte and matrix contaminants, and it loses short fragments because they bind silica with lower affinity than long ones. NA-DP™ removes these constraints by inverting which species is retained.</p>
+    </div>
+
+    <div class="mech-compare">
+      <!-- LEFT: Traditional -->
+      <div class="mech-panel left" data-reveal>
+        <div class="mech-panel-head">
+          <h3 class="serif">Traditional silica bind–wash–elute</h3>
+          <span class="mech-tag legacy">Legacy chemistry</span>
+        </div>
+
+        <div class="mech-vis">
+          <svg viewBox="0 0 540 280" style="width:100%;height:100%;" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+            <!-- Column body -->
+            <rect x="200" y="50" width="140" height="180" rx="4" fill="none" stroke="#cfdcec" stroke-width="1"/>
+            <line x1="200" y1="200" x2="340" y2="200" stroke="#cfdcec" stroke-width="0.8"/>
+
+            <!-- Silica bead matrix -->
+            <g fill="#b3c5dc" opacity="0.7">
+              <circle cx="220" cy="110" r="6"/><circle cx="244" cy="125" r="7"/><circle cx="270" cy="115" r="5"/>
+              <circle cx="296" cy="128" r="6"/><circle cx="322" cy="118" r="6.5"/>
+              <circle cx="216" cy="142" r="6"/><circle cx="252" cy="155" r="5"/><circle cx="284" cy="148" r="6.5"/>
+              <circle cx="312" cy="160" r="6"/><circle cx="332" cy="142" r="5.5"/>
+              <circle cx="226" cy="178" r="6"/><circle cx="262" cy="186" r="6"/><circle cx="296" cy="182" r="5.5"/>
+              <circle cx="324" cy="190" r="6"/><circle cx="208" cy="172" r="5"/>
+            </g>
+
+            <!-- Bound long DNA on beads -->
+            <g stroke="#1d4a8a" stroke-width="1.4" fill="none" opacity="0.7">
+              <path d="M218 105 Q230 100 244 110"/>
+              <path d="M268 110 Q280 105 292 115"/>
+              <path d="M310 145 Q320 140 332 152"/>
+              <path d="M214 168 Q224 162 236 170"/>
+            </g>
+
+            <!-- Lost short fragments drifting away (animated) -->
+            <g style="animation: shortFragLoss 4s linear infinite;">
+              <line x1="160" y1="60" x2="170" y2="62" stroke="#c14a3a" stroke-width="1.4"/>
+              <line x1="180" y1="80" x2="188" y2="82" stroke="#c14a3a" stroke-width="1.4"/>
+            </g>
+            <g style="animation: shortFragLoss 4s linear infinite -1.2s;">
+              <line x1="155" y1="80" x2="163" y2="82" stroke="#c14a3a" stroke-width="1.4"/>
+              <line x1="175" y1="100" x2="183" y2="102" stroke="#c14a3a" stroke-width="1.4"/>
+            </g>
+            <g style="animation: shortFragLoss 4s linear infinite -2.4s;">
+              <line x1="370" y1="60" x2="378" y2="62" stroke="#c14a3a" stroke-width="1.4"/>
+              <line x1="385" y1="78" x2="393" y2="80" stroke="#c14a3a" stroke-width="1.4"/>
+            </g>
+
+            <!-- Labels -->
+            <text x="270" y="38" font-family="Geist Mono, monospace" font-size="9" fill="#3a4f73" text-anchor="middle" letter-spacing="1.4">SAMPLE + CHAOTROPE ↓</text>
+            <text x="270" y="252" font-family="Geist Mono, monospace" font-size="9" fill="#1d4a8a" text-anchor="middle" letter-spacing="1.4">ELUATE ↓</text>
+            <text x="270" y="268" font-family="Geist Mono, monospace" font-size="8" fill="#c14a3a" text-anchor="middle" letter-spacing="1.4">5 STEPS · 30+ MIN</text>
+
+            <!-- Loss callouts -->
+            <text x="100" y="58" font-family="Geist Mono, monospace" font-size="8.5" fill="#c14a3a" letter-spacing="1.2">↗ FRAGMENT LOSS</text>
+            <text x="430" y="58" font-family="Geist Mono, monospace" font-size="8.5" fill="#c14a3a" letter-spacing="1.2">↖ LOST</text>
+
+            <!-- Legend -->
+            <g transform="translate(40, 240)">
+              <circle cx="6" cy="6" r="5" fill="#b3c5dc"/>
+              <text x="18" y="9" font-family="Geist Mono, monospace" font-size="8" fill="#3a4f73" letter-spacing="1">SILICA</text>
+            </g>
+            <g transform="translate(115, 240)">
+              <line x1="0" y1="6" x2="14" y2="6" stroke="#1d4a8a" stroke-width="1.4"/>
+              <text x="20" y="9" font-family="Geist Mono, monospace" font-size="8" fill="#1d4a8a" letter-spacing="1">BOUND DNA</text>
+            </g>
+            <g transform="translate(220, 240)">
+              <line x1="0" y1="6" x2="10" y2="6" stroke="#c14a3a" stroke-width="1.4"/>
+              <text x="16" y="9" font-family="Geist Mono, monospace" font-size="8" fill="#c14a3a" letter-spacing="1">SHORT FRAGS</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="mech-stats">
+          <div class="mech-stat"><span class="v">5+</span><span class="l">Workflow steps</span></div>
+          <div class="mech-stat"><span class="v">~30%</span><span class="l">Short-frag recovery</span></div>
+          <div class="mech-stat"><span class="v">30 min</span><span class="l">Typical time</span></div>
+        </div>
+
+        <ul class="mech-list">
+          <li>Binding chemistry depends on chaotropic salts; performance is condition-sensitive.</li>
+          <li>Short fragments bind silica with low affinity — &lt; 200 bp recovery is poor.</li>
+          <li>Competitive adsorption: matrix proteins compete with DNA for binding sites.</li>
+          <li>Multi-step: bind → wash 1 → wash 2 → dry → elute. Yield drops with each transfer.</li>
+          <li>Elution buffer composition limits downstream compatibility (PCR, NGS prep).</li>
+          <li>Magnetic-bead variants need automation, careful drying, and risk bead carryover.</li>
+        </ul>
+      </div>
+
+      <!-- RIGHT: NA-DP -->
+      <div class="mech-panel right" data-reveal data-reveal-delay="2">
+        <div class="mech-panel-head">
+          <h3 class="serif">NA-DP™ <em>Dynamic Pass</em></h3>
+          <span class="mech-tag new">Biomics platform</span>
+        </div>
+
+        <div class="mech-vis">
+          <svg viewBox="0 0 540 280" style="width:100%;height:100%;" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+            <!-- Membrane housing -->
+            <rect x="200" y="50" width="140" height="180" rx="4" fill="none" stroke="#1d4a8a" stroke-width="1" opacity="0.6"/>
+
+            <!-- Multi-layer membrane structure -->
+            <g stroke="#1d4a8a" stroke-width="0.8" opacity="0.55">
+              <line x1="200" y1="100" x2="340" y2="100" stroke-dasharray="2 3"/>
+              <line x1="200" y1="130" x2="340" y2="130" stroke-dasharray="2 3"/>
+              <line x1="200" y1="160" x2="340" y2="160" stroke-dasharray="2 3"/>
+              <line x1="200" y1="190" x2="340" y2="190" stroke-dasharray="2 3"/>
+            </g>
+
+            <!-- Pore matrix -->
+            <g fill="#0a2b5c" opacity="0.5">
+              <circle cx="216" cy="115" r="1.2"/><circle cx="240" cy="115" r="1.2"/><circle cx="270" cy="115" r="1.2"/><circle cx="300" cy="115" r="1.2"/><circle cx="324" cy="115" r="1.2"/>
+              <circle cx="216" cy="145" r="1.2"/><circle cx="240" cy="145" r="1.2"/><circle cx="270" cy="145" r="1.2"/><circle cx="300" cy="145" r="1.2"/><circle cx="324" cy="145" r="1.2"/>
+              <circle cx="216" cy="175" r="1.2"/><circle cx="240" cy="175" r="1.2"/><circle cx="270" cy="175" r="1.2"/><circle cx="300" cy="175" r="1.2"/><circle cx="324" cy="175" r="1.2"/>
+            </g>
+
+            <!-- Adsorbed impurities (proteins, debris, pigments) -->
+            <g>
+              <circle cx="222" cy="108" r="3.4" fill="#c14a3a" opacity="0.7"><animate attributeName="opacity" values="0.5;0.85;0.5" dur="2.8s" repeatCount="indefinite"/></circle>
+              <circle cx="270" cy="118" r="3" fill="#c14a3a" opacity="0.6"><animate attributeName="opacity" values="0.5;0.8;0.5" dur="3s" repeatCount="indefinite" begin="0.4s"/></circle>
+              <circle cx="312" cy="105" r="3.6" fill="#8a4f15" opacity="0.65"><animate attributeName="opacity" values="0.4;0.8;0.4" dur="3.2s" repeatCount="indefinite" begin="0.8s"/></circle>
+              <circle cx="246" cy="138" r="3" fill="#c14a3a" opacity="0.55"><animate attributeName="opacity" values="0.4;0.75;0.4" dur="2.6s" repeatCount="indefinite" begin="1.2s"/></circle>
+              <circle cx="294" cy="148" r="3.4" fill="#8a4f15" opacity="0.6"><animate attributeName="opacity" values="0.4;0.8;0.4" dur="3.4s" repeatCount="indefinite"/></circle>
+              <circle cx="218" cy="170" r="3" fill="#c14a3a" opacity="0.55"><animate attributeName="opacity" values="0.5;0.8;0.5" dur="2.7s" repeatCount="indefinite" begin="0.6s"/></circle>
+              <circle cx="278" cy="180" r="3.2" fill="#8a4f15" opacity="0.6"><animate attributeName="opacity" values="0.4;0.75;0.4" dur="3.1s" repeatCount="indefinite" begin="1.4s"/></circle>
+              <circle cx="324" cy="172" r="3" fill="#c14a3a" opacity="0.55"><animate attributeName="opacity" values="0.4;0.8;0.4" dur="3s" repeatCount="indefinite" begin="0.2s"/></circle>
+            </g>
+
+            <!-- DNA particles flowing through -->
+            <g>
+              <g style="animation: dpFlow 3.4s linear infinite;"><circle cx="240" cy="50" r="2.8" fill="#1d4a8a"/></g>
+              <g style="animation: dpFlow 3.6s linear infinite -0.5s;"><circle cx="265" cy="50" r="2.4" fill="#1d4a8a"/></g>
+              <g style="animation: dpFlow 3.2s linear infinite -1s;"><circle cx="290" cy="50" r="3" fill="#1d4a8a"/></g>
+              <g style="animation: dpFlow 3.8s linear infinite -1.5s;"><circle cx="315" cy="50" r="2.6" fill="#1d4a8a"/></g>
+              <g style="animation: dpFlow 3.5s linear infinite -2s;"><circle cx="225" cy="50" r="2.2" fill="#1d4a8a"/></g>
+              <g style="animation: dpFlow 3.3s linear infinite -2.5s;"><circle cx="300" cy="50" r="2.8" fill="#1d4a8a"/></g>
+              <!-- Short fragments also pass through -->
+              <g style="animation: dpFlow 3.4s linear infinite -3s;"><circle cx="250" cy="50" r="1.6" fill="#1d4a8a"/></g>
+              <g style="animation: dpFlow 3.6s linear infinite -2.8s;"><circle cx="280" cy="50" r="1.4" fill="#1d4a8a"/></g>
+            </g>
+
+            <!-- Labels -->
+            <text x="270" y="38" font-family="Geist Mono, monospace" font-size="9" fill="#3a4f73" text-anchor="middle" letter-spacing="1.4">RAW SAMPLE ↓</text>
+            <text x="270" y="252" font-family="Geist Mono, monospace" font-size="9" fill="#1d4a8a" text-anchor="middle" letter-spacing="1.4">PURE NA ↓</text>
+            <text x="270" y="268" font-family="Geist Mono, monospace" font-size="8" fill="#1d4a8a" text-anchor="middle" letter-spacing="1.4">1 PASS · 3–5 MIN</text>
+
+            <!-- Side annotations -->
+            <text x="100" y="58" font-family="Geist Mono, monospace" font-size="8.5" fill="#1d4a8a" letter-spacing="1.2">ALL FRAGMENT SIZES</text>
+            <line x1="180" y1="62" x2="200" y2="80" stroke="#1d4a8a" stroke-width="0.6"/>
+
+            <!-- Legend -->
+            <g transform="translate(40, 240)">
+              <line x1="0" y1="6" x2="14" y2="6" stroke="#1d4a8a" stroke-width="1.4" stroke-dasharray="2 2"/>
+              <text x="20" y="9" font-family="Geist Mono, monospace" font-size="8" fill="#1d4a8a" letter-spacing="1">MEMBRANE</text>
+            </g>
+            <g transform="translate(135, 240)">
+              <circle cx="6" cy="6" r="3.2" fill="#c14a3a"/>
+              <text x="16" y="9" font-family="Geist Mono, monospace" font-size="8" fill="#c14a3a" letter-spacing="1">ADSORBED</text>
+            </g>
+            <g transform="translate(230, 240)">
+              <circle cx="6" cy="6" r="2.8" fill="#1d4a8a"/>
+              <text x="16" y="9" font-family="Geist Mono, monospace" font-size="8" fill="#1d4a8a" letter-spacing="1">NA · FLOW-THROUGH</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="mech-stats">
+          <div class="mech-stat"><span class="v">1</span><span class="l">Workflow step</span></div>
+          <div class="mech-stat"><span class="v">&gt;90%</span><span class="l">All-fragment recovery</span></div>
+          <div class="mech-stat"><span class="v">3–5 min</span><span class="l">Total time</span></div>
+        </div>
+
+        <ul class="mech-list">
+          <li>Adsorption-selective membrane removes proteins, lipids, debris, pigments, polysaccharides, surfactants, and PCR inhibitors in one pass.</li>
+          <li>Nucleic acids never bind a matrix — they remain in solution and flow through directly.</li>
+          <li>No chaotropic salts. No competitive binding. No fragment-length bias.</li>
+          <li>Quantitative recovery of 50–150 bp fragments, the diagnostically critical cfDNA range.</li>
+          <li>Output buffer composition is user-controllable and downstream-compatible.</li>
+          <li>Format-agnostic: spin column, syringe, 96-well plate, or large-volume prep column.</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="mech-callout">When the matrix is captured and the analyte flows free, the workflow simplifies. <strong>Speed, recovery, and breadth are emergent — not engineered in.</strong></p>
+  </div>
+
+  <style>
+    @keyframes dpFlow {
+      0%   { transform: translateY(0); opacity: 0; }
+      10%  { opacity: 1; }
+      88%  { opacity: 1; }
+      100% { transform: translateY(180px); opacity: 0; }
+    }
+  </style>
+</section>
+
+
+<!-- ═══════════════════════════════════ METRICS BAND ═══════════════════════════════════ -->
+<section class="metrics-band">
+  <div class="container">
+    <div class="metrics-band-grid">
+      <div class="metric" data-reveal>
+        <span class="v">3–5<sup>min</sup></span>
+        <span class="l">End-to-end workflow</span>
+        <span class="d">From raw plasma to elution-ready nucleic acid in a single dynamic pass.</span>
+      </div>
+      <div class="metric" data-reveal data-reveal-delay="1">
+        <span class="v">50–<em>150</em><sup>bp</sup></span>
+        <span class="l">Short-fragment recovery</span>
+        <span class="d">Quantitative capture of the diagnostic cfDNA size window — where conventional silica fails.</span>
+      </div>
+      <div class="metric" data-reveal data-reveal-delay="2">
+        <span class="v">50–<em>100</em><sup>µL</sup></span>
+        <span class="l">Min. plasma input</span>
+        <span class="d">Compatible with capillary-volume liquid biopsy and pediatric MRD applications.</span>
+      </div>
+      <div class="metric" data-reveal data-reveal-delay="3">
+        <span class="v">&gt;<em>90</em><sup>%</sup></span>
+        <span class="l">Recovery efficiency</span>
+        <span class="d">Across fragment lengths, sample types, and formats — verified against orthogonal qPCR &amp; ddPCR.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ SAMPLE UNIVERSALITY ═══════════════════════════════════ -->
+<section class="section sample-section" id="applications">
+  <div class="container">
+    <div class="section-meta">
+      <span class="label">§ 03 — Universality</span>
+      <span>Sample-Type Compatibility · A platform, not a kit</span>
+      <span class="num">FIG. 3.1 / 3.18</span>
+    </div>
+
+    <div style="display:grid; grid-template-columns: 1fr 1.2fr; gap: 60px; align-items: end;">
+      <div data-reveal>
+        <span class="eyebrow">Beyond cfDNA</span>
+        <h2 class="h-2 serif" style="margin-top: 22px;">One <em>architecture</em>. Eighteen sample classes.</h2>
+      </div>
+      <p class="lede" data-reveal data-reveal-delay="1" style="max-width: 520px;">
+        NA-DP™ works on any liquid sample — or any extract from a solid sample. The same membrane chemistry that purifies cfDNA from plasma extracts plant DNA from leaf homogenate, plasmid from bacterial lysate, viral RNA from buccal swabs, and microbial DNA from soil slurry. <strong>The platform replaces a vendor's entire kit catalog.</strong>
+      </p>
+    </div>
+
+    <div class="sample-grid" data-reveal data-reveal-delay="2">
+      <div class="sample">
+        <svg class="sample-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4">
+          <circle cx="16" cy="16" r="9"/><path d="M9 16 Q16 9 23 16 T16 23"/><circle cx="16" cy="16" r="2.5" fill="currentColor"/>
+        </svg>
+        <span class="sample-name">Plasma cfDNA</span>
+        <span class="sample-cat">Liquid biopsy</span>
+      </div>
+      <div class="sample">
+        <svg class="sample-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4">
+          <path d="M8 22 L8 10 Q8 6 12 6 L20 6 Q24 6 24 10 L24 22"/><line x1="8" y1="14" x2="24" y2="14"/><circle cx="13" cy="19" r="1.5" fill="currentColor"/><circle cx="19" cy="19" r="1.5" fill="currentColor"/>
+        </svg>
+        <span class="sample-name">Whole Blood</span>
+        <span class="sample-cat">Genomic DNA</span>
+      </div>
+      <div class="sample">
+        <svg class="sample-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4">
+          <ellipse cx="16" cy="20" rx="9" ry="4"/><path d="M16 16 Q14 10 11 7"/><path d="M16 16 Q18 11 22 9"/><path d="M16 16 L16 12"/>
+        </svg>
+        <span class="sample-name">Plant Tissue</span>
+        <span class="sample-cat">Leaf · Root · Seed</span>
+      </div>
+      <div class="sample">
+        <svg class="sample-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4">
+          <circle cx="16" cy="16" r="9"/><path d="M16 7 L16 25 M7 16 L25 16 M10 10 L22 22 M22 10 L10 22"/>
+        </svg>
+        <span class="sample-name">Bacteria</span>
+        <span class="sample-cat">Cell lysate</span>
+      </div>
+      <div class="sample">
+        <svg class="sample-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4">
+          <path d="M10 22 Q10 14 16 14 Q22 14 22 22 Z"/><path d="M16 14 L16 7"/><circle cx="13" cy="11" r="2"/><circle cx="19" cy="9" r="2.5"/>
+        </svg>
+        <span class="sample-name">Fungi · Yeast</span>
+        <span class="sample-cat">Mycelial samples</span>
+      </div>
+      <div class="sample">
+        <svg class="sample-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4">
+          <circle cx="16" cy="16" r="9"/><path d="M11 13 Q16 8 21 13 Q23 16 21 19 Q16 24 11 19 Q9 16 11 13 Z"/>
+        </svg>
+        <span class="sample-name">Plasmids</span>
+        <span class="sample-cat">High-copy purification</span>
+      </div>
+      <div class="sample">
+        <svg class="sample-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4">
+          <circle cx="11" cy="13" r="3"/><circle cx="21" cy="13" r="3"/><circle cx="13" cy="21" r="3"/><circle cx="22" cy="22" r="2.5"/>
+        </svg>
+        <span class="sample-name">Cultured Cells</span>
+        <span class="sample-cat">Mammalian · Insect</span>
+      </div>
+      <div class="sample">
+        <svg class="sample-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4">
+          <path d="M7 18 Q7 10 14 8 Q22 6 24 14 Q26 22 18 24 Q9 26 7 18 Z"/><circle cx="14" cy="15" r="1" fill="currentColor"/><circle cx="18" cy="18" r="1" fill="currentColor"/>
+        </svg>
+        <span class="sample-name">Animal Tissue</span>
+        <span class="sample-cat">Solid · Homogenate</span>
+      </div>
+      <div class="sample">
+        <svg class="sample-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4">
+          <ellipse cx="16" cy="16" rx="6" ry="9"/><path d="M16 7 L16 25"/><path d="M11 11 Q16 13 21 11"/><path d="M11 21 Q16 19 21 21"/>
+        </svg>
+        <span class="sample-name">Fruits · Vegetables</span>
+        <span class="sample-cat">GMO · pathogen</span>
+      </div>
+      <div class="sample">
+        <svg class="sample-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4">
+          <ellipse cx="12" cy="14" rx="3" ry="5"/><ellipse cx="20" cy="14" rx="3" ry="5"/><ellipse cx="12" cy="22" rx="3" ry="4"/><ellipse cx="20" cy="22" rx="3" ry="4"/>
+        </svg>
+        <span class="sample-name">Grains · Seeds</span>
+        <span class="sample-cat">Food authentication</span>
+      </div>
+      <div class="sample">
+        <svg class="sample-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4">
+          <path d="M16 6 L20 14 L28 14 L22 20 L24 28 L16 23 L8 28 L10 20 L4 14 L12 14 Z" fill="none"/>
+        </svg>
+        <span class="sample-name">Viral RNA</span>
+        <span class="sample-cat">Pathogen detection</span>
+      </div>
+      <div class="sample">
+        <svg class="sample-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4">
+          <rect x="6" y="10" width="20" height="14" rx="2"/><path d="M10 10 L10 6 M22 10 L22 6"/><line x1="10" y1="16" x2="22" y2="16"/><line x1="10" y1="20" x2="22" y2="20"/>
+        </svg>
+        <span class="sample-name">FFPE Tissue</span>
+        <span class="sample-cat">Archival samples</span>
+      </div>
+      <div class="sample">
+        <svg class="sample-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4">
+          <path d="M8 24 L24 24"/><path d="M10 24 L10 16 Q10 12 16 12 Q22 12 22 16 L22 24"/><circle cx="16" cy="9" r="3"/>
+        </svg>
+        <span class="sample-name">Buccal Swab</span>
+        <span class="sample-cat">Saliva · Mucosa</span>
+      </div>
+      <div class="sample">
+        <svg class="sample-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4">
+          <circle cx="16" cy="16" r="9"/><circle cx="16" cy="16" r="3" fill="currentColor"/><line x1="16" y1="7" x2="16" y2="11"/><line x1="16" y1="21" x2="16" y2="25"/><line x1="7" y1="16" x2="11" y2="16"/><line x1="21" y1="16" x2="25" y2="16"/>
+        </svg>
+        <span class="sample-name">Microbiome</span>
+        <span class="sample-cat">Stool · soil</span>
+      </div>
+      <div class="sample">
+        <svg class="sample-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4">
+          <path d="M8 12 Q8 8 12 8 L20 8 Q24 8 24 12 L24 24 L8 24 Z"/><circle cx="13" cy="15" r="1.5" fill="currentColor"/><circle cx="19" cy="15" r="1.5" fill="currentColor"/><line x1="13" y1="20" x2="19" y2="20"/>
+        </svg>
+        <span class="sample-name">Forensic Samples</span>
+        <span class="sample-cat">Trace · degraded</span>
+      </div>
+      <div class="sample">
+        <svg class="sample-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4">
+          <path d="M6 22 Q10 6 16 14 Q22 22 26 10"/><circle cx="6" cy="22" r="1.5" fill="currentColor"/><circle cx="26" cy="10" r="1.5" fill="currentColor"/>
+        </svg>
+        <span class="sample-name">Environmental DNA</span>
+        <span class="sample-cat">Water · soil eDNA</span>
+      </div>
+      <div class="sample">
+        <svg class="sample-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4">
+          <ellipse cx="16" cy="16" rx="10" ry="6"/><circle cx="11" cy="16" r="1" fill="currentColor"/><circle cx="16" cy="16" r="1" fill="currentColor"/><circle cx="21" cy="16" r="1" fill="currentColor"/>
+        </svg>
+        <span class="sample-name">Cell-Free RNA</span>
+        <span class="sample-cat">Exosomal · circulating</span>
+      </div>
+      <div class="sample">
+        <svg class="sample-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4">
+          <path d="M8 24 Q8 14 16 14 Q24 14 24 24"/><path d="M16 14 Q12 8 16 4 Q20 8 16 14"/>
+        </svg>
+        <span class="sample-name">CTC / EV</span>
+        <span class="sample-cat">Tumor cells · vesicles</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════ TACHYNA FLAGSHIP ═══════════════════════════════════ -->
+<section class="section flagship-section" id="tachyna">
+  <div class="container">
+    <div class="section-meta">
+      <span class="label">§ 04 — Flagship Commercialization</span>
+      <span>TachyNA™ cfDNA Kit · Liquid Biopsy &amp; Precision Oncology</span>
+      <span class="num">FIG. 4.1 / 4.6</span>
+    </div>
+
+    <div class="flagship-header">
+      <div data-reveal>
+        <span class="eyebrow amber">First-in-class product</span>
+        <h2 class="flagship-title">TachyNA™ <em>cfDNA Kit</em></h2>
+      </div>
+      <div class="flagship-deck" data-reveal data-reveal-delay="2">
+        Built on the NA-DP™ platform. Engineered for the diagnostic cfDNA size window. Compatible with ultra-low plasma volume. The first commercialization vehicle for Biomics' platform — and the entry point into the $5B+ liquid biopsy sample-preparation market.
+      </div>
+    </div>
+
+    <div class="perf-grid">
+      <!-- Performance chart: fragment-size recovery -->
+      <div class="perf-chart" data-reveal>
+        <div class="perf-chart-head">
+          <h4>Fragment-size recovery profile</h4>
+          <span class="meta">FIG. 4.2 · n=12 plasma replicates</span>
+        </div>
+        <p class="perf-chart-deck">Quantitative recovery of cfDNA across fragment lengths from 50 to 500 bp, benchmarked against leading silica spin-column and magnetic-bead competitors.</p>
+
+        <svg viewBox="0 0 600 320" style="width:100%; height: auto;" xmlns="http://www.w3.org/2000/svg">
+          <!-- Grid -->
+          <g stroke="#cfdcec" stroke-width="0.6">
+            <line x1="60" y1="40" x2="580" y2="40"/>
+            <line x1="60" y1="100" x2="580" y2="100"/>
+            <line x1="60" y1="160" x2="580" y2="160"/>
+            <line x1="60" y1="220" x2="580" y2="220"/>
+            <line x1="60" y1="280" x2="580" y2="280"/>
+          </g>
+          <!-- Y axis labels -->
+          <g font-family="Geist Mono, monospace" font-size="9.5" fill="#6b7d99" letter-spacing="1">
+            <text x="50" y="44" text-anchor="end">100%</text>
+            <text x="50" y="104" text-anchor="end">75%</text>
+            <text x="50" y="164" text-anchor="end">50%</text>
+            <text x="50" y="224" text-anchor="end">25%</text>
+            <text x="50" y="284" text-anchor="end">0%</text>
+          </g>
+          <!-- X axis -->
+          <line x1="60" y1="280" x2="580" y2="280" stroke="#b3c5dc" stroke-width="1"/>
+          <g font-family="Geist Mono, monospace" font-size="9.5" fill="#6b7d99" letter-spacing="1" text-anchor="middle">
+            <text x="120" y="300">50 bp</text>
+            <text x="210" y="300">100 bp</text>
+            <text x="300" y="300">150 bp</text>
+            <text x="390" y="300">200 bp</text>
+            <text x="480" y="300">300 bp</text>
+            <text x="565" y="300">500 bp</text>
+          </g>
+          <text x="320" y="318" font-family="Geist Mono, monospace" font-size="9" fill="#3a4f73" text-anchor="middle" letter-spacing="1.5">FRAGMENT LENGTH (bp)</text>
+
+          <!-- TachyNA curve (high & flat across all sizes) -->
+          <path d="M120 56 L210 50 L300 48 L390 50 L480 54 L565 58" stroke="#1d4a8a" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M120 56 L210 50 L300 48 L390 50 L480 54 L565 58 L565 280 L120 280 Z" fill="#1d4a8a" opacity="0.08"/>
+          <g fill="#1d4a8a">
+            <circle cx="120" cy="56" r="4"/><circle cx="210" cy="50" r="4"/><circle cx="300" cy="48" r="4"/><circle cx="390" cy="50" r="4"/><circle cx="480" cy="54" r="4"/><circle cx="565" cy="58" r="4"/>
+          </g>
+
+          <!-- Silica spin column curve (poor short fragments) -->
+          <path d="M120 232 L210 196 L300 138 L390 90 L480 76 L565 72" stroke="#3a4f73" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 3"/>
+          <g fill="#3a4f73">
+            <circle cx="120" cy="232" r="3"/><circle cx="210" cy="196" r="3"/><circle cx="300" cy="138" r="3"/><circle cx="390" cy="90" r="3"/><circle cx="480" cy="76" r="3"/><circle cx="565" cy="72" r="3"/>
+          </g>
+
+          <!-- Magnetic bead curve (medium) -->
+          <path d="M120 200 L210 162 L300 120 L390 96 L480 84 L565 80" stroke="#c14a3a" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 3"/>
+          <g fill="#c14a3a">
+            <circle cx="120" cy="200" r="3"/><circle cx="210" cy="162" r="3"/><circle cx="300" cy="120" r="3"/><circle cx="390" cy="96" r="3"/><circle cx="480" cy="84" r="3"/><circle cx="565" cy="80" r="3"/>
+          </g>
+
+          <!-- Highlight zone: cfDNA diagnostic window 50-150 bp -->
+          <rect x="80" y="40" width="240" height="240" fill="#1d4a8a" opacity="0.04"/>
+          <line x1="80" y1="40" x2="80" y2="280" stroke="#1d4a8a" stroke-width="0.6" stroke-dasharray="2 3" opacity="0.5"/>
+          <line x1="320" y1="40" x2="320" y2="280" stroke="#1d4a8a" stroke-width="0.6" stroke-dasharray="2 3" opacity="0.5"/>
+          <text x="200" y="32" font-family="Geist Mono, monospace" font-size="9" fill="#1d4a8a" text-anchor="middle" letter-spacing="1.4">cfDNA DIAGNOSTIC WINDOW</text>
+
+          <!-- Inline label -->
+          <text x="565" y="48" font-family="Geist Mono, monospace" font-size="10" fill="#1d4a8a" text-anchor="end" letter-spacing="1" font-weight="600">TachyNA™</text>
+        </svg>
+
+        <div class="perf-legend">
+          <div class="key"><span class="swatch" style="background: #1d4a8a;"></span>TachyNA™ NA-DP</div>
+          <div class="key"><span class="swatch" style="background: #c14a3a;"></span>Magnetic-bead competitor</div>
+          <div class="key"><span class="swatch" style="background: #3a4f73;"></span>Silica spin column</div>
+        </div>
+      </div>
+
+      <div class="perf-features">
+        <div class="perf-feat" data-reveal data-reveal-delay="1">
+          <span class="pf-num">FEATURE 01</span>
+          <h4 class="pf-h">Quantitative short-fragment capture</h4>
+          <p class="pf-d">Recovery of 50–150 bp cfDNA fragments at &gt;90%, vs. 25–40% for silica. Critical for fragmentomics, MRD detection, and tumor-derived signal preservation.</p>
+        </div>
+        <div class="perf-feat" data-reveal data-reveal-delay="2">
+          <span class="pf-num">FEATURE 02</span>
+          <h4 class="pf-h">Ultra-low input volumes</h4>
+          <p class="pf-d">Validated on 50–100 µL plasma, enabling capillary blood liquid biopsy, pediatric oncology, and serial monitoring workflows that would fail on conventional kits.</p>
+        </div>
+        <div class="perf-feat" data-reveal data-reveal-delay="3">
+          <span class="pf-num">FEATURE 03</span>
+          <h4 class="pf-h">3–5 minute workflow</h4>
+          <p class="pf-d">Single-pass, no centrifuge gymnastics. Compatible with point-of-care, decentralized testing, and high-throughput automated cores alike.</p>
+        </div>
+        <div class="perf-feat" data-reveal data-reveal-delay="4">
+          <span class="pf-num">FEATURE 04</span>
+          <h4 class="pf-h">NGS &amp; ddPCR ready</h4>
+          <p class="pf-d">Output in user-defined buffer, no chaotropic salt carryover. Validated downstream with Illumina library prep, ctDNA NGS panels, and digital PCR.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ PRODUCT FORMATS ═══════════════════════════════════ -->
+<section class="section formats-section">
+  <div class="container">
+    <div class="section-meta">
+      <span class="label">§ 05 — Product Formats</span>
+      <span>One platform · Four configurations · Every workflow</span>
+      <span class="num">FIG. 5.1 / 5.4</span>
+    </div>
+
+    <div style="display:grid; grid-template-columns: 1fr 1.2fr; gap: 60px; align-items: end;">
+      <div data-reveal>
+        <span class="eyebrow">Format-agnostic platform</span>
+        <h2 class="h-2 serif" style="margin-top: 22px;">From <em>POCT</em> to <em>automation</em>, in the same chemistry.</h2>
+      </div>
+      <p class="lede" data-reveal data-reveal-delay="1" style="max-width: 540px;">
+        TachyNA™ ships in four hardware configurations sharing a single membrane chemistry. Distributors, OEM partners, and clinical labs select the format; the analytical performance is identical across all.
+      </p>
+    </div>
+
+    <div class="formats-grid">
+      <!-- Spin Unit -->
+      <div class="format-card" data-reveal>
+        <div class="format-illu">
+          <svg viewBox="0 0 120 130" style="width:100px; height:auto;" xmlns="http://www.w3.org/2000/svg">
+            <!-- Tube body -->
+            <rect x="44" y="10" width="32" height="86" rx="3" fill="none" stroke="#1d4a8a" stroke-width="1.4"/>
+            <rect x="40" y="6" width="40" height="10" rx="2" fill="none" stroke="#1d4a8a" stroke-width="1.4"/>
+            <!-- Membrane disk -->
+            <ellipse cx="60" cy="50" rx="15" ry="3" fill="#1d4a8a" opacity="0.7"/>
+            <line x1="45" y1="50" x2="75" y2="50" stroke="#1d4a8a" stroke-width="0.8" stroke-dasharray="2 2"/>
+            <!-- Liquid -->
+            <path d="M46 30 L74 30 L74 50 L46 50 Z" fill="#1d4a8a" opacity="0.1"/>
+            <!-- Spinning rotation marks -->
+            <g stroke="#3a4f73" stroke-width="0.6" opacity="0.5">
+              <path d="M30 70 Q30 80 60 80" fill="none"/>
+              <path d="M90 70 Q90 80 60 80" fill="none"/>
+              <polygon points="90,68 92,72 88,72" fill="#3a4f73"/>
+            </g>
+            <!-- Drip out -->
+            <ellipse cx="60" cy="106" rx="2" ry="3" fill="#1d4a8a" opacity="0.6"/>
+            <ellipse cx="60" cy="116" rx="1.5" ry="2" fill="#1d4a8a" opacity="0.4"/>
+            <!-- Outlet container -->
+            <path d="M48 96 L72 96 L70 122 L50 122 Z" fill="none" stroke="#cfdcec" stroke-width="1"/>
+          </svg>
+        </div>
+        <span class="format-num">FORMAT 01</span>
+        <h4 class="format-name">Spin Unit</h4>
+        <p class="format-desc">Standard spin-column format for benchtop research. Compatible with any standard microcentrifuge. Drop-in replacement for existing spin-column workflows.</p>
+        <div class="format-tags">
+          <span class="format-tag">RUO</span>
+          <span class="format-tag">Manual</span>
+          <span class="format-tag">1–10 samples</span>
+        </div>
+      </div>
+
+      <!-- Syringe Unit -->
+      <div class="format-card" data-reveal data-reveal-delay="1">
+        <div class="format-illu">
+          <svg viewBox="0 0 140 130" style="width:120px; height:auto;" xmlns="http://www.w3.org/2000/svg">
+            <!-- Syringe body horizontal -->
+            <rect x="20" y="55" width="80" height="20" rx="2" fill="none" stroke="#1d4a8a" stroke-width="1.4"/>
+            <!-- Plunger -->
+            <rect x="6" y="59" width="14" height="12" fill="#1d4a8a" opacity="0.4" stroke="#1d4a8a" stroke-width="1.2"/>
+            <line x1="6" y1="50" x2="6" y2="80" stroke="#1d4a8a" stroke-width="1.4"/>
+            <!-- Tip -->
+            <path d="M100 60 L120 65 L100 70 Z" fill="none" stroke="#1d4a8a" stroke-width="1.4"/>
+            <!-- Membrane filter -->
+            <circle cx="113" cy="65" r="6" fill="none" stroke="#1d4a8a" stroke-width="1.2"/>
+            <line x1="108" y1="62" x2="118" y2="62" stroke="#1d4a8a" stroke-width="0.6" stroke-dasharray="1 2"/>
+            <line x1="108" y1="65" x2="118" y2="65" stroke="#1d4a8a" stroke-width="0.6" stroke-dasharray="1 2"/>
+            <line x1="108" y1="68" x2="118" y2="68" stroke="#1d4a8a" stroke-width="0.6" stroke-dasharray="1 2"/>
+            <!-- Sample droplet exit -->
+            <circle cx="128" cy="65" r="2" fill="#1d4a8a" opacity="0.6"/>
+            <circle cx="135" cy="65" r="1.4" fill="#1d4a8a" opacity="0.4"/>
+            <!-- Volume markings -->
+            <g stroke="#cfdcec" stroke-width="0.6">
+              <line x1="40" y1="55" x2="40" y2="58"/>
+              <line x1="55" y1="55" x2="55" y2="58"/>
+              <line x1="70" y1="55" x2="70" y2="58"/>
+              <line x1="85" y1="55" x2="85" y2="58"/>
+            </g>
+            <text x="68" y="40" font-family="Geist Mono, monospace" font-size="8" fill="#3a4f73" text-anchor="middle" letter-spacing="1.5">PUSH-THROUGH</text>
+          </svg>
+        </div>
+        <span class="format-num">FORMAT 02</span>
+        <h4 class="format-name">Syringe Unit</h4>
+        <p class="format-desc">No centrifuge required. Manual push-through delivers purified NA in &lt; 60 seconds. Ideal for point-of-care, decentralized testing, and field deployment.</p>
+        <div class="format-tags">
+          <span class="format-tag amber">POCT-ready</span>
+          <span class="format-tag">Equipment-free</span>
+          <span class="format-tag">&lt; 60 s</span>
+        </div>
+      </div>
+
+      <!-- 96-well Plate -->
+      <div class="format-card" data-reveal data-reveal-delay="2">
+        <div class="format-illu">
+          <svg viewBox="0 0 140 110" style="width:130px; height:auto;" xmlns="http://www.w3.org/2000/svg">
+            <!-- Plate -->
+            <rect x="10" y="20" width="120" height="80" rx="3" fill="none" stroke="#1d4a8a" stroke-width="1.4"/>
+            <!-- Rim -->
+            <rect x="10" y="20" width="120" height="6" fill="none" stroke="#1d4a8a" stroke-width="1"/>
+            <!-- Wells (8 x 12 = 96, but show fewer for clarity) -->
+            <g fill="#1d4a8a" opacity="0.6">
+              <!-- 6 rows of 10 -->
+              <g>
+                <circle cx="22" cy="38" r="2.5"/><circle cx="34" cy="38" r="2.5"/><circle cx="46" cy="38" r="2.5"/><circle cx="58" cy="38" r="2.5"/><circle cx="70" cy="38" r="2.5"/><circle cx="82" cy="38" r="2.5"/><circle cx="94" cy="38" r="2.5"/><circle cx="106" cy="38" r="2.5"/><circle cx="118" cy="38" r="2.5"/>
+              </g>
+              <g opacity="0.85">
+                <circle cx="22" cy="50" r="2.5"/><circle cx="34" cy="50" r="2.5"/><circle cx="46" cy="50" r="2.5"/><circle cx="58" cy="50" r="2.5"/><circle cx="70" cy="50" r="2.5"/><circle cx="82" cy="50" r="2.5"/><circle cx="94" cy="50" r="2.5"/><circle cx="106" cy="50" r="2.5"/><circle cx="118" cy="50" r="2.5"/>
+              </g>
+              <g>
+                <circle cx="22" cy="62" r="2.5"/><circle cx="34" cy="62" r="2.5"/><circle cx="46" cy="62" r="2.5"/><circle cx="58" cy="62" r="2.5"/><circle cx="70" cy="62" r="2.5"/><circle cx="82" cy="62" r="2.5"/><circle cx="94" cy="62" r="2.5"/><circle cx="106" cy="62" r="2.5"/><circle cx="118" cy="62" r="2.5"/>
+              </g>
+              <g opacity="0.85">
+                <circle cx="22" cy="74" r="2.5"/><circle cx="34" cy="74" r="2.5"/><circle cx="46" cy="74" r="2.5"/><circle cx="58" cy="74" r="2.5"/><circle cx="70" cy="74" r="2.5"/><circle cx="82" cy="74" r="2.5"/><circle cx="94" cy="74" r="2.5"/><circle cx="106" cy="74" r="2.5"/><circle cx="118" cy="74" r="2.5"/>
+              </g>
+              <g>
+                <circle cx="22" cy="86" r="2.5"/><circle cx="34" cy="86" r="2.5"/><circle cx="46" cy="86" r="2.5"/><circle cx="58" cy="86" r="2.5"/><circle cx="70" cy="86" r="2.5"/><circle cx="82" cy="86" r="2.5"/><circle cx="94" cy="86" r="2.5"/><circle cx="106" cy="86" r="2.5"/><circle cx="118" cy="86" r="2.5"/>
+              </g>
+            </g>
+            <!-- Robot arm hint -->
+            <g stroke="#3a4f73" stroke-width="1" fill="none" opacity="0.7">
+              <line x1="60" y1="6" x2="80" y2="6"/>
+              <line x1="70" y1="6" x2="70" y2="14"/>
+              <rect x="65" y="14" width="10" height="4" fill="#3a4f73" opacity="0.6"/>
+            </g>
+            <text x="70" y="108" font-family="Geist Mono, monospace" font-size="7.5" fill="#3a4f73" text-anchor="middle" letter-spacing="1.5">96-WELL · SBS FOOTPRINT</text>
+          </svg>
+        </div>
+        <span class="format-num">FORMAT 03</span>
+        <h4 class="format-name">96-well Plate</h4>
+        <p class="format-desc">SBS-standard footprint, ANSI-compliant. Compatible with Hamilton, Tecan, Beckman, and Eppendorf liquid handlers. Throughput optimized for clinical core labs.</p>
+        <div class="format-tags">
+          <span class="format-tag">Automation-ready</span>
+          <span class="format-tag">96 / batch</span>
+          <span class="format-tag">SBS-compliant</span>
+        </div>
+      </div>
+
+      <!-- Prep Column -->
+      <div class="format-card" data-reveal data-reveal-delay="3">
+        <div class="format-illu">
+          <svg viewBox="0 0 100 130" style="width:75px; height:auto;" xmlns="http://www.w3.org/2000/svg">
+            <!-- Large column -->
+            <rect x="30" y="14" width="40" height="100" rx="3" fill="none" stroke="#1d4a8a" stroke-width="1.4"/>
+            <rect x="26" y="6" width="48" height="12" rx="2" fill="none" stroke="#1d4a8a" stroke-width="1.4"/>
+            <!-- Multiple membrane layers -->
+            <g stroke="#1d4a8a" stroke-width="0.8" opacity="0.6">
+              <line x1="32" y1="48" x2="68" y2="48" stroke-dasharray="2 2"/>
+              <line x1="32" y1="62" x2="68" y2="62" stroke-dasharray="2 2"/>
+              <line x1="32" y1="76" x2="68" y2="76" stroke-dasharray="2 2"/>
+            </g>
+            <ellipse cx="50" cy="48" rx="18" ry="2" fill="#1d4a8a" opacity="0.4"/>
+            <ellipse cx="50" cy="62" rx="18" ry="2" fill="#1d4a8a" opacity="0.4"/>
+            <ellipse cx="50" cy="76" rx="18" ry="2" fill="#1d4a8a" opacity="0.4"/>
+            <!-- Liquid above -->
+            <path d="M32 24 L68 24 L68 48 L32 48 Z" fill="#1d4a8a" opacity="0.08"/>
+            <!-- Outlet tube -->
+            <line x1="50" y1="114" x2="50" y2="128" stroke="#1d4a8a" stroke-width="1.4"/>
+            <text x="50" y="128" font-family="Geist Mono, monospace" font-size="7.5" fill="#3a4f73" text-anchor="middle" letter-spacing="1.5">SCALE-UP</text>
+          </svg>
+        </div>
+        <span class="format-num">FORMAT 04</span>
+        <h4 class="format-name">Prep Column</h4>
+        <p class="format-desc">Large-volume processing for biobanking, large clinical cohorts, and process-scale plasmid prep. Multi-mL inputs, multi-µg outputs, in a single dynamic pass.</p>
+        <div class="format-tags">
+          <span class="format-tag">High-volume</span>
+          <span class="format-tag">Biobank</span>
+          <span class="format-tag">Process scale</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════ COMMERCIALIZATION PATHWAY ═══════════════════════════════════ -->
+<section class="section commerc-section" id="commercialization">
+  <div class="container">
+    <div class="section-meta">
+      <span class="label">§ 06 — Commercialization Pipeline</span>
+      <span>Three-Stage Regulatory Pathway · RUO → LDT → IVD</span>
+      <span class="num">FIG. 6.1</span>
+    </div>
+
+    <div style="display:grid; grid-template-columns: 1fr 1.2fr; gap: 60px; align-items: end;">
+      <div data-reveal>
+        <span class="eyebrow">Pipeline strategy</span>
+        <h2 class="h-2 serif" style="margin-top: 22px;">Research today. <em>Diagnostics</em> tomorrow.</h2>
+      </div>
+      <p class="lede" data-reveal data-reveal-delay="1" style="max-width: 540px;">
+        Biomics' commercialization strategy is staged: capture the research market with TachyNA™ RUO; partner with reference laboratories on Laboratory-Developed Tests; pursue full IVD class for direct clinical claims. Each stage validates the platform, builds revenue, and de-risks the next.
+      </p>
+    </div>
+
+    <div class="commerc-track">
+      <div class="commerc-step active" data-reveal>
+        <div class="commerc-step-marker">2026</div>
+        <span class="label">Phase 01 · Live</span>
+        <span class="stage-tag">RUO — Shipping</span>
+        <h3 class="serif">Research Use Only</h3>
+        <p>TachyNA™ Spin Unit, Syringe Unit, 96-well Plate, and Prep Column are commercially available to academic labs, pharma R&amp;D, and CROs. Distributor network active across North America and APAC.</p>
+      </div>
+
+      <div class="commerc-step next" data-reveal data-reveal-delay="2">
+        <div class="commerc-step-marker">2026–27</div>
+        <span class="label">Phase 02 · In progress</span>
+        <span class="stage-tag">LDT Partnerships</span>
+        <h3 class="serif">Laboratory-Developed Tests</h3>
+        <p>Active integration with CLIA-certified reference labs and CAP-accredited clinical sequencing partners for liquid biopsy LDT workflows. Co-development agreements in oncology MRD and inherited disease screening.</p>
+      </div>
+
+      <div class="commerc-step future" data-reveal data-reveal-delay="3">
+        <div class="commerc-step-marker">2028+</div>
+        <span class="label">Phase 03 · Under development</span>
+        <span class="stage-tag">IVD Submission</span>
+        <h3 class="serif">In-Vitro Diagnostic</h3>
+        <p>Q-system-aligned manufacturing and design control underway. Target submission for FDA 510(k) and CE-IVDR pathways with a defined intended-use claim in cfDNA-based oncology diagnostics.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ SCIENTIFIC CREDIBILITY / CONFERENCES ═══════════════════════════════════ -->
+<section class="section cred-section">
+  <div class="container">
+    <div class="section-meta">
+      <span class="label">§ 07 — Scientific Engagement</span>
+      <span>Peer Community · Conferences · Validation</span>
+      <span class="num">FIG. 7.1</span>
+    </div>
+
+    <div class="cred-grid">
+      <div data-reveal>
+        <span class="eyebrow">In the field</span>
+        <h2 class="h-2 serif" style="margin: 22px 0 22px;">Where the <em>science</em> is.</h2>
+        <p style="font-size: 16px; line-height: 1.65; color: var(--bone-dim);">
+          We present TachyNA™ data and NA-DP™ platform results at the conferences where liquid biopsy, precision oncology, and clinical genomics are defined. Our scientific affairs team is available on-site for technical discussions, demo kits, and co-development conversations.
+        </p>
+        <a class="btn btn-ghost" href="#demo" style="margin-top: 28px;">Schedule on-site meeting <span class="arrow">→</span></a>
+      </div>
+
+      <div data-reveal data-reveal-delay="1">
+        <div class="conf-list">
+          <div class="conf-row">
+            <span class="yr">APR 2026</span>
+            <div class="name">AACR Annual Meeting<span>American Association for Cancer Research · Booth + poster session, Liquid Biopsy track</span></div>
+            <span class="loc">Chicago · IL</span>
+          </div>
+          <div class="conf-row">
+            <span class="yr">JUN 2026</span>
+            <div class="name">ASCO Annual Meeting<span>American Society of Clinical Oncology · TachyNA™ MRD application data</span></div>
+            <span class="loc">Chicago · IL</span>
+          </div>
+          <div class="conf-row">
+            <span class="yr">FEB 2027</span>
+            <div class="name">AGBT General Meeting<span>Advances in Genome Biology &amp; Technology · Fragmentomics workshop</span></div>
+            <span class="loc">Marco Island · FL</span>
+          </div>
+          <div class="conf-row">
+            <span class="yr">NOV 2026</span>
+            <div class="name">AMP Annual Meeting<span>Association for Molecular Pathology · Clinical NGS workflow integration</span></div>
+            <span class="loc">San Antonio · TX</span>
+          </div>
+          <div class="conf-row" style="border-bottom: none;">
+            <span class="yr">SEP 2026</span>
+            <div class="name">Next-Gen Dx Summit<span>Diagnostics partnerships &amp; LDT track</span></div>
+            <span class="loc">Washington · DC</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ PARTNERSHIPS ═══════════════════════════════════ -->
+<section class="section" id="partners">
+  <div class="container">
+    <div class="section-meta">
+      <span class="label">§ 08 — Partnerships</span>
+      <span>Distribution &amp; OEM Co-Development</span>
+      <span class="num">FIG. 8.1 / 8.2</span>
+    </div>
+
+    <div data-reveal>
+      <span class="eyebrow">Build with us</span>
+      <h2 class="h-2 serif" style="margin: 22px 0 16px;">A platform <em>partners</em> can integrate with.</h2>
+      <p class="lede" style="max-width: 720px;">NA-DP™ is offered as both a finished kit and a co-development platform. We work with regional distributors, instrument OEMs, and clinical IVD partners to embed our chemistry into their workflows.</p>
+    </div>
+
+    <div class="partners-grid">
+      <div class="partner-card" data-reveal>
+        <span class="eyebrow pc-eyebrow">Distribution</span>
+        <h3 class="serif">Global <em>distributor</em> network</h3>
+        <p>We are actively onboarding distribution partners with strong reach into life-science research, clinical diagnostics, and pharma R&amp;D. Co-marketing support, technical training, and regional pricing protection are included.</p>
+        <ul class="partner-perks">
+          <li>Exclusive territorial agreements available for qualifying partners</li>
+          <li>Product-level training, application notes, and on-site demo support</li>
+          <li>Co-marketing budget &amp; conference co-presence</li>
+          <li>Stock-and-fulfill or drop-ship logistics models</li>
+        </ul>
+        <a class="btn btn-primary" href="#demo">Become a distributor <span class="arrow">→</span></a>
+      </div>
+
+      <div class="partner-card amber" data-reveal data-reveal-delay="2">
+        <span class="eyebrow pc-eyebrow">OEM &amp; co-development</span>
+        <h3 class="serif">OEM <em>integration</em> &amp; private label</h3>
+        <p>NA-DP™ membranes are available for OEM integration into instrumented workflows: closed-cartridge systems, sample-to-answer platforms, and IVD assay integration. White-label and co-branded kit programs supported.</p>
+        <ul class="partner-perks">
+          <li>Custom membrane chemistry tuning for specific sample matrices</li>
+          <li>SBS-format and custom-format cartridge engineering</li>
+          <li>Joint regulatory dossier preparation (RUO → LDT → IVD)</li>
+          <li>Long-term supply commitments &amp; quality system alignment</li>
+        </ul>
+        <a class="btn btn-amber" href="#demo">Request OEM brief <span class="arrow">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ INVESTOR BAND ═══════════════════════════════════ -->
+<section class="section investor-section" id="investors">
+  <div class="container">
+    <div class="section-meta">
+      <span class="label">§ 09 — Investor Thesis</span>
+      <span>Why Biomics — Now</span>
+      <span class="num">FIG. 9.1</span>
+    </div>
+
+    <div class="invest-grid">
+      <div data-reveal>
+        <span class="eyebrow amber">Strategic positioning</span>
+        <p class="invest-pull" style="margin-top: 24px;">
+          Biomics is not <em>another</em> kit company.<br>
+          We are a <em>platform</em> company<br>redefining nucleic acid <em>sample preparation</em>.
+        </p>
+      </div>
+
+      <div class="invest-stats" data-reveal data-reveal-delay="2">
+        <div class="invest-stat">
+          <span class="v">$<em>5.4</em>B</span>
+          <span class="l">Liquid biopsy sample-prep TAM</span>
+          <span class="d">Estimated 2030, with cfDNA-specific kits at &gt;25% CAGR.</span>
+        </div>
+        <div class="invest-stat">
+          <span class="v"><em>3</em> revenue lines</span>
+          <span class="l">RUO kits · OEM · Co-dev royalties</span>
+          <span class="d">Diversified across research, IVD, and partner platforms.</span>
+        </div>
+        <div class="invest-stat">
+          <span class="v">25<em>+</em> yrs</span>
+          <span class="l">Separation-science heritage</span>
+          <span class="d">Founded 2001. Deep expertise in adsorption chemistry, chromatography, and SPE.</span>
+        </div>
+        <div class="invest-stat">
+          <span class="v"><em>Patent</em>-protected</span>
+          <span class="l">Core platform IP</span>
+          <span class="d">Filed and granted patents on NA-DP™ membrane architecture and dynamic-pass workflow.</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top: 80px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;" data-reveal data-reveal-delay="3">
+      <a class="btn btn-primary" href="mailto:investors@biomicsinc.com?subject=Biomics%20—%20Investor%20Inquiry">Request investor deck <span class="arrow">→</span></a>
+      <a class="btn btn-amber" href="#demo">Schedule diligence call <span class="arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ RESOURCES / WHITEPAPERS ═══════════════════════════════════ -->
+<section class="section resources-section" id="resources">
+  <div class="container">
+    <div class="section-meta">
+      <span class="label">§ 10 — Resources</span>
+      <span>Whitepapers · Brochures · Application Notes</span>
+      <span class="num">FIG. 10.1 / 10.6</span>
+    </div>
+
+    <div style="display:grid; grid-template-columns: 1fr 1.2fr; gap: 60px; align-items: end;">
+      <div data-reveal>
+        <span class="eyebrow">Read deeper</span>
+        <h2 class="h-2 serif" style="margin-top: 22px;">The <em>science</em>, in detail.</h2>
+      </div>
+      <p class="lede" data-reveal data-reveal-delay="1" style="max-width: 540px;">
+        Peer-review-grade whitepapers, head-to-head benchmark application notes, and product brochures. All resources are free; some require a brief identification form.
+      </p>
+    </div>
+
+    <div class="resources-grid">
+      <a class="res-card" href="#demo" data-reveal>
+        <svg class="res-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4">
+          <path d="M8 4 L20 4 L26 10 L26 28 L8 28 Z"/><path d="M20 4 L20 10 L26 10"/>
+          <line x1="12" y1="16" x2="22" y2="16"/><line x1="12" y1="20" x2="22" y2="20"/><line x1="12" y1="24" x2="18" y2="24"/>
+        </svg>
+        <span class="res-type">Whitepaper · 18 pp</span>
+        <h4>NA-DP™: A new physics for nucleic acid sample preparation</h4>
+        <p>Full mechanistic breakdown of the adsorption–filtration architecture, comparative recovery data, and downstream-compatibility benchmarks across NGS, qPCR, and ddPCR.</p>
+        <span class="res-link">Download PDF <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7 L11 7 M7 3 L11 7 L7 11"/></svg></span>
+        <div class="meta"><span>v 2.4</span><span>·</span><span>3.2 MB</span></div>
+      </a>
+
+      <a class="res-card" href="#demo" data-reveal data-reveal-delay="1">
+        <svg class="res-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4">
+          <rect x="4" y="6" width="24" height="20" rx="2"/><line x1="4" y1="11" x2="28" y2="11"/>
+          <path d="M9 16 L9 22 M14 18 L14 22 M19 14 L19 22 M24 17 L24 22"/>
+        </svg>
+        <span class="res-type">Application Note · 12 pp</span>
+        <h4>TachyNA™ vs. silica spin column &amp; magnetic-bead cfDNA: head-to-head benchmark</h4>
+        <p>Quantitative recovery of 50–500 bp fragments across n=12 plasma replicates. NGS library yield, ddPCR concordance, and downstream MRD-panel performance.</p>
+        <span class="res-link">Download PDF <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7 L11 7 M7 3 L11 7 L7 11"/></svg></span>
+        <div class="meta"><span>v 1.7</span><span>·</span><span>2.1 MB</span></div>
+      </a>
+
+      <a class="res-card" href="#demo" data-reveal data-reveal-delay="2">
+        <svg class="res-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4">
+          <rect x="4" y="4" width="24" height="24" rx="2"/><line x1="10" y1="4" x2="10" y2="28"/>
+          <line x1="4" y1="12" x2="28" y2="12"/><line x1="4" y1="20" x2="28" y2="20"/>
+        </svg>
+        <span class="res-type">Product Brochure · 8 pp</span>
+        <h4>TachyNA™ cfDNA Kit: Spin · Syringe · 96-well · Prep Column</h4>
+        <p>Complete product-line specifications, ordering information, technical data, validated downstream applications, and distributor contact information.</p>
+        <span class="res-link">Download PDF <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7 L11 7 M7 3 L11 7 L7 11"/></svg></span>
+        <div class="meta"><span>v 3.1</span><span>·</span><span>1.4 MB</span></div>
+      </a>
+
+      <a class="res-card" href="#demo" data-reveal>
+        <svg class="res-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4">
+          <circle cx="16" cy="16" r="12"/><path d="M16 4 Q22 16 16 28 Q10 16 16 4"/><line x1="4" y1="16" x2="28" y2="16"/>
+        </svg>
+        <span class="res-type">Whitepaper · 14 pp</span>
+        <h4>Universal sample compatibility: NA-DP™ across plant, microbial, and clinical matrices</h4>
+        <p>Eighteen sample classes, one platform. DNA &amp; RNA recovery data from leaves to FFPE to plasma. Why one chemistry replaces a vendor's entire kit catalog.</p>
+        <span class="res-link">Download PDF <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7 L11 7 M7 3 L11 7 L7 11"/></svg></span>
+        <div class="meta"><span>v 1.2</span><span>·</span><span>2.8 MB</span></div>
+      </a>
+
+      <a class="res-card" href="#demo" data-reveal data-reveal-delay="1">
+        <svg class="res-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4">
+          <path d="M8 4 L24 4 Q26 4 26 6 L26 26 Q26 28 24 28 L8 28 Q6 28 6 26 L6 6 Q6 4 8 4 Z"/>
+          <line x1="11" y1="11" x2="21" y2="11"/><line x1="11" y1="15" x2="21" y2="15"/><line x1="11" y1="19" x2="17" y2="19"/>
+        </svg>
+        <span class="res-type">Technical Bulletin</span>
+        <h4>Validated downstream workflows: Illumina · ONT · ddPCR</h4>
+        <p>Library prep yields, sequencing QC metrics, and ddPCR linearity data using TachyNA™ output across major NGS and digital-PCR platforms.</p>
+        <span class="res-link">Download PDF <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7 L11 7 M7 3 L11 7 L7 11"/></svg></span>
+        <div class="meta"><span>v 2.0</span><span>·</span><span>1.8 MB</span></div>
+      </a>
+
+      <a class="res-card" href="#demo" data-reveal data-reveal-delay="2">
+        <svg class="res-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4">
+          <circle cx="16" cy="12" r="6"/><path d="M6 28 Q6 20 16 20 Q26 20 26 28"/>
+        </svg>
+        <span class="res-type">Investor Materials</span>
+        <h4>Biomics Inc. — Investor Overview &amp; Market Thesis</h4>
+        <p>Confidential investor presentation covering platform IP, commercialization milestones, addressable market, financial outlook, and partnership pipeline. Available on request after NDA.</p>
+        <span class="res-link">Request access <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7 L11 7 M7 3 L11 7 L7 11"/></svg></span>
+        <div class="meta"><span>Confidential</span><span>·</span><span>NDA required</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════ § 11 · DEMO REQUEST FORM ═══════════════════════════════════ -->
+<section class="section form-section" id="demo">
+  <div class="wrap">
+    <div class="section-meta">
+      <span class="label">§ 11 — Engage</span>
+      <span>Request a TachyNA™ Evaluation Kit</span>
+      <span class="num">FIG. 11.1 / 11.1</span>
+    </div>
+
+    <div class="form-grid">
+      <!-- Pitch column -->
+      <div class="form-pitch" data-reveal>
+        <span class="eyebrow">Demo program · No-cost evaluation</span>
+        <h2 style="margin-top: 22px;">
+          Get a <em>TachyNA™</em><br>
+          demo kit.
+        </h2>
+        <p class="lede">Validate NA-DP™ on your own samples, in your own workflow. Eligible academic, clinical, and commercial labs receive a complimentary evaluation kit, technical support from our application scientists, and a follow-on consultation with our R&amp;D team.</p>
+
+        <ul>
+          <li>Choice of format — Spin, Syringe, 96-well, or Prep Column</li>
+          <li>Sufficient prep volume for 24–96 reactions</li>
+          <li>Direct support from a Biomics application scientist</li>
+          <li>Comparative data review against your current method</li>
+          <li>Confidential — your data stays with your institution</li>
+        </ul>
+
+        <div style="margin-top: 36px; padding: 22px 24px; background: rgba(29, 74, 138, 0.04); border: 1px solid var(--jade-deep); border-radius: var(--r-md);">
+          <div style="font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.14em; color: var(--jade); text-transform: uppercase; margin-bottom: 10px;">— Distributors &amp; OEM partners</div>
+          <p style="font-size: 13.5px; color: var(--bone-dim); line-height: 1.55; margin: 0;">For territory licensing, OEM private-label, or co-development inquiries, please indicate "Partnership" in the Application field below — your request will be routed to our BD team within 24 hours.</p>
+        </div>
+      </div>
+
+      <!-- Form column -->
+      <form class="demo-form" id="demoForm" data-reveal data-reveal-delay="2" novalidate>
+        <div class="field">
+          <label for="f-name">Full Name <span class="req">*</span></label>
+          <input id="f-name" name="name" type="text" required placeholder="Dr. Jane Doe">
+        </div>
+        <div class="field">
+          <label for="f-email">Institutional Email <span class="req">*</span></label>
+          <input id="f-email" name="email" type="email" required placeholder="jane.doe@institution.edu">
+        </div>
+
+        <div class="field">
+          <label for="f-org">Organization <span class="req">*</span></label>
+          <input id="f-org" name="org" type="text" required placeholder="University / Hospital / Company">
+        </div>
+        <div class="field">
+          <label for="f-role">Role / Title</label>
+          <input id="f-role" name="role" type="text" placeholder="PI · Lab Director · R&amp;D Lead">
+        </div>
+
+        <div class="field">
+          <label for="f-country">Country / Region <span class="req">*</span></label>
+          <select id="f-country" name="country" required>
+            <option value="">— Select —</option>
+            <option>United States</option>
+            <option>Canada</option>
+            <option>United Kingdom</option>
+            <option>Germany</option>
+            <option>France</option>
+            <option>Italy</option>
+            <option>Spain</option>
+            <option>Netherlands</option>
+            <option>Switzerland</option>
+            <option>China</option>
+            <option>Japan</option>
+            <option>South Korea</option>
+            <option>Singapore</option>
+            <option>Australia</option>
+            <option>Brazil</option>
+            <option>India</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-sample">Primary Sample Type</label>
+          <select id="f-sample" name="sample">
+            <option value="">— Select —</option>
+            <option>Plasma cfDNA (liquid biopsy)</option>
+            <option>Whole blood / buffy coat</option>
+            <option>FFPE tissue</option>
+            <option>Fresh / frozen tissue</option>
+            <option>Buccal / saliva</option>
+            <option>Plant tissue / leaf / seed</option>
+            <option>Microbial — bacteria / fungi</option>
+            <option>Plasmid DNA</option>
+            <option>Cultured cells</option>
+            <option>Viral RNA</option>
+            <option>Microbiome / stool</option>
+            <option>Forensic / trace</option>
+            <option>Environmental DNA (eDNA)</option>
+            <option>cfRNA / exosomes / CTC</option>
+            <option>Multiple — please specify</option>
+          </select>
+        </div>
+
+        <div class="field full">
+          <label>Preferred Format <span style="color: var(--bone-quiet); font-weight: 400;">— select all that apply</span></label>
+          <div class="choice-row">
+            <label class="choice"><input type="checkbox" name="format" value="spin"> Spin Unit</label>
+            <label class="choice"><input type="checkbox" name="format" value="syringe"> Syringe Unit · POCT</label>
+            <label class="choice"><input type="checkbox" name="format" value="plate"> 96-well Plate · Automation</label>
+            <label class="choice"><input type="checkbox" name="format" value="prep"> Prep Column · Large Volume</label>
+            <label class="choice"><input type="checkbox" name="format" value="advise"> Recommend for me</label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="f-volume">Plasma / Sample Volume per Prep</label>
+          <select id="f-volume" name="volume">
+            <option value="">— Select —</option>
+            <option>≤ 100 µL (low input)</option>
+            <option>100 – 500 µL</option>
+            <option>500 µL – 2 mL (standard)</option>
+            <option>2 – 10 mL (large volume)</option>
+            <option>&gt; 10 mL (Prep Column)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-throughput">Expected Throughput</label>
+          <select id="f-throughput" name="throughput">
+            <option value="">— Select —</option>
+            <option>&lt; 24 samples / week</option>
+            <option>24 – 96 samples / week</option>
+            <option>96 – 384 samples / week</option>
+            <option>&gt; 384 samples / week (high-throughput)</option>
+          </select>
+        </div>
+
+        <div class="field full">
+          <label>Intended Application <span style="color: var(--bone-quiet); font-weight: 400;">— select all that apply</span></label>
+          <div class="choice-row">
+            <label class="choice"><input type="checkbox" name="app" value="liqbiop"> Liquid biopsy</label>
+            <label class="choice"><input type="checkbox" name="app" value="mrd"> MRD monitoring</label>
+            <label class="choice"><input type="checkbox" name="app" value="ecd"> Early cancer detection</label>
+            <label class="choice"><input type="checkbox" name="app" value="frag"> Fragmentomics</label>
+            <label class="choice"><input type="checkbox" name="app" value="ngs"> NGS library prep</label>
+            <label class="choice"><input type="checkbox" name="app" value="ddpcr"> ddPCR / qPCR</label>
+            <label class="choice"><input type="checkbox" name="app" value="ldt"> LDT development</label>
+            <label class="choice"><input type="checkbox" name="app" value="biopharma"> Biopharma / cGMP</label>
+            <label class="choice"><input type="checkbox" name="app" value="research"> Basic research</label>
+            <label class="choice"><input type="checkbox" name="app" value="partner"> Partnership / OEM</label>
+          </div>
+        </div>
+
+        <div class="field full">
+          <label for="f-msg">Project Notes / Specific Questions</label>
+          <textarea id="f-msg" name="msg" placeholder="Tell us about your samples, current method, performance bottlenecks, or any specific questions for our application team."></textarea>
+        </div>
+
+        <p class="form-note">By submitting, you consent to Biomics Inc. contacting you regarding this evaluation request. We do not sell or share contact information. Demo kits are distributed for Research Use Only (RUO) and subject to eligibility review.</p>
+
+        <div class="form-submit">
+          <button type="submit" class="btn btn-primary">Request Evaluation Kit <span class="arrow">→</span></button>
+          <a class="btn btn-ghost" href="mailto:info@biomicsinc.com">or email us directly</a>
+        </div>
+
+        <div class="form-success" id="formSuccess">
+          ✓ Request received. A Biomics application scientist will contact you within 1–2 business days at the email address provided. Reference ID will be sent to your inbox shortly.
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════ § 12 · COMPANY / LEGACY ═══════════════════════════════════ -->
+<section class="section company-section" id="company">
+  <div class="wrap">
+    <div class="section-meta">
+      <span class="label">§ 12 — Company</span>
+      <span>Heritage · Capabilities · Twenty-Five Years of Separation Science</span>
+      <span class="num">FIG. 12.1 / 12.1</span>
+    </div>
+
+    <div class="company-grid">
+      <div class="company-pitch" data-reveal>
+        <span class="eyebrow">About Biomics</span>
+        <h2 style="margin-top: 22px;">
+          A separation-science company,<br>
+          now a <em>platform</em> company.
+        </h2>
+        <p>Biomics was founded in 2001 by a team of separation chemists with deep expertise in sorbent design, membrane chemistry, and analytical sample preparation. For more than two decades, we have built solid-phase extraction media, chromatography sorbents, and specialized purification consumables for biopharma, environmental, and analytical laboratories worldwide.</p>
+        <p>That heritage — sorbent chemistry, membrane engineering, fluid dynamics across porous media — is exactly what made <strong>NA-DP™</strong> possible. The Dynamic Pass mechanism is not a serendipitous discovery; it is the direct application of twenty-five years of adsorption-science know-how to the specific problem of nucleic acid purification.</p>
+        <p>Today, Biomics is headquartered in Union City, California, with R&amp;D, manufacturing, and quality systems aligned to ISO 13485 readiness. Our team spans separation chemistry, molecular biology, regulatory affairs, and clinical assay development — the full stack required to take a platform from RUO to IVD.</p>
+
+        <div style="margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;">
+          <div>
+            <div style="font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; color: var(--jade); text-transform: uppercase;">Founded</div>
+            <div style="font-family: var(--serif); font-size: 32px; color: var(--bone); margin-top: 4px;">2001</div>
+          </div>
+          <div>
+            <div style="font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; color: var(--jade); text-transform: uppercase;">Headquarters</div>
+            <div style="font-family: var(--serif); font-size: 22px; color: var(--bone); margin-top: 4px; line-height: 1.15;">Union City<br><span style="font-size: 14px; color: var(--bone-dim);">California, USA</span></div>
+          </div>
+          <div>
+            <div style="font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; color: var(--jade); text-transform: uppercase;">Quality</div>
+            <div style="font-family: var(--serif); font-size: 22px; color: var(--bone); margin-top: 4px; line-height: 1.15;">ISO 13485<br><span style="font-size: 14px; color: var(--bone-dim);">Readiness</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div data-reveal data-reveal-delay="2">
+        <span class="eyebrow" style="display: block; margin-bottom: 20px;">— Heritage portfolio · Supporting capabilities</span>
+
+        <div class="legacy-grid">
+          <div class="legacy-card">
+            <span class="lc-num">12.01</span>
+            <h4>Solid-Phase Extraction</h4>
+            <p>Two decades of fritless and fritted SPE media, custom sorbent chemistries, and bulk packing for analytical and biopharma sample prep.</p>
+          </div>
+
+          <div class="legacy-card">
+            <span class="lc-num">12.02</span>
+            <h4>HPLC &amp; Chromatography Media</h4>
+            <p>Specialty HPLC columns, preparative chromatography sorbents, and custom-packed cartridges for analytical laboratories.</p>
+          </div>
+
+          <div class="legacy-card">
+            <span class="lc-num">12.03</span>
+            <h4>HF-LPME Technology</h4>
+            <p>World-first commercial implementation of Hollow-Fiber Liquid-Phase Microextraction — proprietary trace-analysis chemistry serving environmental and pharma markets.</p>
+          </div>
+
+          <div class="legacy-card">
+            <span class="lc-num">12.04</span>
+            <h4>NA-Filter &amp; red-Tip Legacy</h4>
+            <p>First-generation nucleic acid filtration consumables — direct precursors to NA-DP™. Continued availability for legacy workflows and validated assays.</p>
+          </div>
+
+          <div class="legacy-card">
+            <span class="lc-num">12.05</span>
+            <h4>Bioprocessing Services</h4>
+            <p>Custom sorbent development, membrane engineering, and process consultation for biopharma downstream-processing teams.</p>
+          </div>
+
+          <div class="legacy-card">
+            <span class="lc-num">12.06</span>
+            <h4>Analytical Services</h4>
+            <p>Method development, validation, and contract sample preparation supporting regulated analytical laboratories.</p>
+          </div>
+
+          <div class="legacy-card">
+            <span class="lc-num">12.07</span>
+            <h4>Sample Preparation Portfolio</h4>
+            <p>Protein precipitation plates, supported liquid extraction (SLE), and ancillary consumables — the backbone product line that funded NA-DP R&amp;D.</p>
+          </div>
+
+          <div class="legacy-card">
+            <span class="lc-num">12.08</span>
+            <h4>Specialty Lipid Products</h4>
+            <p>Concentrated omega-3 fish oil and specialty lipid offerings — a heritage business line maintained for established customers.</p>
+          </div>
+        </div>
+
+        <p style="margin-top: 28px; font-family: var(--mono); font-size: 11.5px; color: var(--bone-quiet); letter-spacing: 0.04em; line-height: 1.6;">— Heritage products remain available to existing customers. Strategic focus and capital investment is concentrated on the NA-DP™ platform and TachyNA™ commercialization. For continued support of legacy SKUs, contact <a href="mailto:legacy@biomicsinc.com" style="color: var(--bone-dim); text-decoration: underline;">legacy@biomicsinc.com</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════ FOOTER ═══════════════════════════════════ -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#top" style="margin-bottom: 22px; display: inline-flex;">
+          <svg class="brand-mark" viewBox="0 0 32 32" fill="none">
+            <circle cx="16" cy="16" r="15" stroke="#1d4a8a" stroke-width="1.2"/>
+            <path d="M5 16 Q10 10 16 16 T27 16" stroke="#1d4a8a" stroke-width="1.4" fill="none"/>
+            <path d="M5 19 Q10 13 16 19 T27 19" stroke="#1d4a8a" stroke-width="1.4" fill="none" opacity="0.55"/>
+            <circle cx="9"  cy="16" r="1.6" fill="#c87a2c"/>
+            <circle cx="22" cy="16" r="1.6" fill="#1d4a8a"/>
+          </svg>
+          <span class="brand-name">Biomics</span>
+        </a>
+        <p>Redefining nucleic acid sample preparation through the NA-DP™ platform — adsorption-filtration chemistry purpose-built for the next generation of liquid biopsy, precision oncology, and clinical molecular diagnostics.</p>
+
+        <div class="footer-addr">
+          <strong>Biomics Inc. — Headquarters</strong>
+          29540 Kohoutek Way<br>
+          Union City, CA 94587<br>
+          United States<br>
+          <span style="display: inline-block; margin-top: 10px; color: var(--bone-quiet);">info@biomicsinc.com</span>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h5>Platform</h5>
+        <ul>
+          <li><a href="#technology">NA-DP™ Architecture</a></li>
+          <li><a href="#mechanism">Mechanism Comparison</a></li>
+          <li><a href="#applications">Sample Universality</a></li>
+          <li><a href="#tachyna">TachyNA™ cfDNA</a></li>
+          <li><a href="#products">Product Formats</a></li>
+          <li><a href="#resources">Whitepapers &amp; Data</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Commercial</h5>
+        <ul>
+          <li><a href="#commercialization">RUO → LDT → IVD</a></li>
+          <li><a href="#partners">Distributor Program</a></li>
+          <li><a href="#partners">OEM &amp; Co-Development</a></li>
+          <li><a href="#conferences">Conferences &amp; Events</a></li>
+          <li><a href="#investors">Investor Materials</a></li>
+          <li><a href="#demo">Request Demo Kit</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="#company">About Biomics</a></li>
+          <li><a href="#company">Heritage Portfolio</a></li>
+          <li><a href="#company">Quality &amp; Compliance</a></li>
+          <li><a href="mailto:careers@biomicsinc.com">Careers</a></li>
+          <li><a href="mailto:press@biomicsinc.com">Press &amp; Media</a></li>
+          <li><a href="mailto:info@biomicsinc.com">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-disclaimer">
+      <strong style="color: var(--bone-dim); font-weight: 500;">— For Research Use Only.</strong> NA-DP™ and TachyNA™ are trademarks of Biomics Inc. Products described on this site are labeled For Research Use Only (RUO) and are not intended for use in diagnostic procedures unless otherwise specified. LDT and IVD development programs are conducted under appropriate regulatory frameworks. Performance specifications are typical and may vary by sample type, input volume, and downstream application. Comparative claims to silica-based and magnetic-bead methods reflect internal head-to-head testing under matched conditions; full datasets available upon request. Any reference to third-party companies or products is for comparative purposes only and does not imply endorsement.
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2001–2026 Biomics Inc. · All rights reserved.</span>
+      <div class="legal">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Use</a>
+        <a href="#">Trademark Guide</a>
+        <a href="#">IP &amp; Patents</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ═══════════════════════════════════ JAVASCRIPT ═══════════════════════════════════ -->
+<script>
+(function () {
+  'use strict';
+
+  // ── Nav scroll state
+  const nav = document.getElementById('nav');
+  const setNavState = () => {
+    if (window.scrollY > 24) nav.classList.add('scrolled');
+    else nav.classList.remove('scrolled');
+  };
+  setNavState();
+  window.addEventListener('scroll', setNavState, { passive: true });
+
+  // ── Mobile menu
+  const toggle = document.getElementById('navToggle');
+  const menu = document.getElementById('mobileMenu');
+  if (toggle && menu) {
+    toggle.addEventListener('click', () => {
+      menu.classList.toggle('open');
+      toggle.classList.toggle('open');
+    });
+    menu.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        menu.classList.remove('open');
+        toggle.classList.remove('open');
+      });
+    });
+  }
+
+  // ── Reveal on scroll
+  const reveal = document.querySelectorAll('[data-reveal]');
+  if ('IntersectionObserver' in window && reveal.length) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('is-in');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.14, rootMargin: '0px 0px -8% 0px' });
+    reveal.forEach(el => io.observe(el));
+  } else {
+    reveal.forEach(el => el.classList.add('is-in'));
+  }
+
+  // ── Smooth scroll for in-page anchors (with sticky nav offset)
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', (e) => {
+      const id = a.getAttribute('href');
+      if (id.length < 2) return;
+      const tgt = document.querySelector(id);
+      if (!tgt) return;
+      e.preventDefault();
+      const top = tgt.getBoundingClientRect().top + window.scrollY - 64;
+      window.scrollTo({ top, behavior: 'smooth' });
+    });
+  });
+
+  // ── Demo form submit
+  const form = document.getElementById('demoForm');
+  const success = document.getElementById('formSuccess');
+  if (form && success) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      // Minimal validation; visual feedback only — server integration is downstream
+      const required = form.querySelectorAll('[required]');
+      let ok = true;
+      required.forEach(f => {
+        if (!f.value.trim()) {
+          f.style.borderColor = 'var(--crimson)';
+          ok = false;
+        } else {
+          f.style.borderColor = '';
+        }
+      });
+      if (!ok) return;
+      success.classList.add('show');
+      success.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      form.querySelectorAll('input[type="text"], input[type="email"], textarea, select').forEach(f => {
+        if (f.tagName === 'SELECT') f.selectedIndex = 0;
+        else f.value = '';
+      });
+      form.querySelectorAll('input[type="checkbox"]').forEach(c => c.checked = false);
+    });
+  }
+})();
+</script>
+
+</body>
+</html>
